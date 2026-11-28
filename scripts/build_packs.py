@@ -4,7 +4,7 @@
 用法：
     python3 scripts/build_packs.py
 
-从仓库根目录读取 end.txt / splashes.txt，按 Minecraft Wiki 的
+从 texts/ 目录读取 end.txt / splashes.txt，按 Minecraft Wiki 的
 pack_format 对照表（见 PACK_FORMATS，修改后以
 https://minecraft.wiki/w/Pack_format 为准）为每个版本区间生成一个
 可直接拖进 resourcepacks 的 zip。产物输出到 dist/（不提交进仓库）。
@@ -56,8 +56,8 @@ PACK_FORMATS = [
 
 def main() -> None:
     version = sys.argv[1] if len(sys.argv) > 1 else "1.1.0"
-    end_src = os.path.join(ROOT, "end.txt")
-    splash_src = os.path.join(ROOT, "splashes.txt")
+    end_src = os.path.join(ROOT, "texts", "end.txt")
+    splash_src = os.path.join(ROOT, "texts", "splashes.txt")
     for p in (end_src, splash_src):
         if not os.path.isfile(p):
             sys.exit(f"缺少源文件：{p}")
@@ -77,7 +77,7 @@ def main() -> None:
             json.dump(mcmeta, f, ensure_ascii=False, indent=2)
             f.write("\n")
         for name in ("end.txt", "splashes.txt"):
-            with open(os.path.join(ROOT, name), "rb") as src, \
+            with open(os.path.join(ROOT, "texts", name), "rb") as src, \
                  open(os.path.join(stage, "assets", "minecraft", "texts", name), "wb") as dst:
                 dst.write(src.read())
 

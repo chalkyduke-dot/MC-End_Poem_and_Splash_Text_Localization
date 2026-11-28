@@ -5,15 +5,15 @@
 
 ## 目录
 
-- [速览](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#速览)
-- [项目边界](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#项目边界)
-- [文本规格（硬性底线）](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#文本规格硬性底线)
-- [维护流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#维护流程)
-- [发布流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#发布流程)
-- [已知问题与待办](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#已知问题与待办)
-- [账号与安全](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#账号与安全)
-- [排障速查](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#排障速查)
-- [文档维护约定与交接清单](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#文档维护约定与交接清单)
+- [速览](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#速览)
+- [项目边界](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#项目边界)
+- [文本规格（硬性底线）](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#文本规格硬性底线)
+- [维护流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#维护流程)
+- [发布流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#发布流程)
+- [已知问题与待办](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#已知问题与待办)
+- [账号与安全](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#账号与安全)
+- [排障速查](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#排障速查)
+- [文档维护约定与交接清单](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#文档维护约定与交接清单)
 
 ---
 
@@ -28,7 +28,7 @@
 | 反馈渠道 | Issues、QQ 群 1067323965、QQ 366417957、chalkyduke@outlook.com |
 | 工具 | `git`、支持 UTF-8 无 BOM / LF 的编辑器、`python3`（构建脚本与校验只用标准库）、Java 客户端（实测） |
 
-仓库结构：根目录是两份文本 + README / CHANGELOG / 本文件 / `LICENSE` / `.gitignore`，`docs/` 四份文档，`.github/` Issue 与 PR 模板，`scripts/build_packs.py` 资源包构建脚本（全仓唯一脚本，勿引入编译/依赖等构建系统）。
+仓库结构：根目录只有 `README.md`（主页）、`LICENSE`、`.gitignore`；`texts/` 两个汉化文本；`docs/` 六份文档（使用指南、常见问题、翻译规范、贡献指南、更新日志、本文件）；`.github/` Issue 与 PR 模板；`scripts/build_packs.py` 资源包构建脚本（全仓唯一脚本，勿引入编译/依赖等构建系统）。
 
 ## 项目边界
 
@@ -37,7 +37,7 @@
 
 ## 文本规格（硬性底线）
 
-修改后必须逐项核对（玩家向说明见 [翻译规范](docs/翻译规范.md)）：
+修改后必须逐项核对（玩家向说明见 [翻译规范](翻译规范.md)）：
 
 | 文件 | 规格 |
 |---|---|
@@ -49,7 +49,7 @@
 
 ## 维护流程
 
-`git pull` 取基线 → 只改两个文本（及需同步的文档）→ 按[翻译规范 · 自检清单](docs/翻译规范.md#自检清单与校验)自检 → 一次提交一类改动（`fix(文本): …` / `feat(标语): …` / `docs: …`）→ Java 客户端实测 → 发布。
+`git pull` 取基线 → 只改两个文本（及需同步的文档）→ 按[翻译规范 · 自检清单](翻译规范.md#自检清单与校验)自检 → 一次提交一类改动（`fix(文本): …` / `feat(标语): …` / `docs: …`）→ Java 客户端实测 → 发布。
 
 > 若同步原版新标语，先确认原版对应版本的 `splashes.txt` 内容（基线版本待确认，见待办）。校对终末之诗建议对照英文原版逐段比对，并找第二位母语者/资深玩家复核。
 
@@ -105,7 +105,7 @@
 | `§` 代码直接显示 | 核对路径与编码，确认没把 `§` 转义成 `&` |
 | 终末之诗不显示中文 | 存档是否击败过末影龙；是否替换成功 |
 
-玩家向完整 FAQ 见[常见问题](docs/常见问题.md)，安装步骤见[使用指南](docs/使用指南.md)。
+玩家向完整 FAQ 见[常见问题](常见问题.md)，安装步骤见[使用指南](使用指南.md)。
 
 ## 文档维护约定与交接清单
 

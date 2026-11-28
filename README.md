@@ -29,8 +29,8 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`end.txt`](end.txt) | 终末之诗译本，151 行（76 行正文），保留说话人配色与故障特效 |
-| [`splashes.txt`](splashes.txt) | 闪烁标语 568 条，一行一条，含本地化玩梗与彩蛋 |
+| [`texts/end.txt`](texts/end.txt) | 终末之诗译本，151 行（76 行正文），保留说话人配色与故障特效 |
+| [`texts/splashes.txt`](texts/splashes.txt) | 闪烁标语 568 条，一行一条，含本地化玩梗与彩蛋 |
 
 节选：
 
@@ -52,15 +52,15 @@
 | [常见问题](docs/常见问题.md) | 不生效、乱码、冲突、版本兼容、下载与更新 |
 | [翻译规范](docs/翻译规范.md) | 文件格式、`§` 代码、术语表、自检清单 |
 | [贡献指南](docs/贡献指南.md) | 反馈渠道、Issue / PR 流程、版权与准则 |
-| [更新日志](CHANGELOG.md) | 每个版本的变更记录 |
-| [交接文档](HANDOFF.md) | 项目结构、维护与发布流程、已知问题 |
+| [更新日志](docs/CHANGELOG.md) | 每个版本的变更记录 |
+| [交接文档](docs/HANDOFF.md) | 项目结构、维护与发布流程、已知问题 |
 
 ## 快速开始
 
 ### 第一步：下载
 
 - **推荐**：去 [Releases](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest) 按游戏版本下载现成资源包 zip（23 个，覆盖 Java 1.13 – 26.3，如 1.21.4 对应 `end-splash-cn-1.21.4.zip`）；
-- **自己组包**：下载 `end.txt` 与 `splashes.txt`（[Releases 附件](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest)或 [raw 直链](https://raw.githubusercontent.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/main/end.txt)）。
+- **自己组包**：下载 `end.txt` 与 `splashes.txt`（[Releases 附件](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest)或 [raw 直链](https://raw.githubusercontent.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/main/texts/end.txt)）。
 
 ### 第二步：安装
 
@@ -105,12 +105,13 @@
 
 ```text
 .
-├── README.md / CHANGELOG.md / HANDOFF.md
+├── README.md                    项目介绍（本文件）
 ├── LICENSE                        AGPL-3.0
-├── end.txt / splashes.txt         两个汉化文本（仓库根目录即最新版）
+├── texts/
+│   └── end.txt / splashes.txt 两个汉化文本（游戏内 assets/minecraft/texts/）
 ├── .github/                       Issue 表单与 PR 模板
 ├── scripts/build_packs.py         资源包构建脚本（发布用）
-└── docs/                          使用指南 / 常见问题 / 翻译规范 / 贡献指南
+└── docs/                          使用指南 / 常见问题 / 翻译规范 / 贡献指南 / 更新日志 / 交接文档
 ```
 
 ## 参与贡献
