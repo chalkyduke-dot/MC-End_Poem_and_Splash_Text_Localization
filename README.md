@@ -39,6 +39,8 @@
 
 > **提示**：本项目是纯文本资源，不是模组，不需要 Forge / Fabric，也不会影响光影、优化模组或其他资源包。
 
+> **第一次使用？** 先看[文件一览][toc-files]确认要下载的文件，再照[快速开始][toc-quickstart]操作；想了解细节或多人服务器，见[使用指南](docs/使用指南.md)；遇到问题查[常见问题](docs/常见问题.md)。
+
 ---
 
 ## 文档索引
@@ -172,17 +174,21 @@
 
 ```text
 .
-├── README.md               项目介绍（本文件）
-├── CHANGELOG.md            更新日志
-├── HANDOFF.md              维护者交接文档
-├── LICENSE                 AGPL-3.0 许可证
-├── end.txt                 终末之诗简体中文译本
-├── splashes.txt            闪烁标语简体中文版
+├── README.md                      项目介绍（本文件）
+├── CHANGELOG.md                   更新日志
+├── HANDOFF.md                     维护者交接文档
+├── LICENSE                        AGPL-3.0 许可证
+├── end.txt                        终末之诗简体中文译本
+├── splashes.txt                   闪烁标语简体中文版
+├── .gitignore
+├── .github/
+│   ├── ISSUE_TEMPLATE/            Issue 表单（问题反馈 / 翻译建议）
+│   └── PULL_REQUEST_TEMPLATE.md   PR 模板
 └── docs/
-    ├── 使用指南.md         两种安装方式与还原、服务器下发
-    ├── 常见问题.md         不生效、乱码、兼容性等 FAQ
-    ├── 翻译规范.md         文件格式、颜色代码、术语表与自检清单
-    └── 贡献指南.md         反馈渠道、Issue / PR 流程与审核标准
+    ├── 使用指南.md                两种安装方式与还原、服务器下发
+    ├── 常见问题.md                不生效、乱码、兼容性等 FAQ
+    ├── 翻译规范.md                文件格式、颜色代码、术语表与自检清单
+    └── 贡献指南.md                反馈渠道、Issue / PR 流程与审核标准
 ```
 
 ---

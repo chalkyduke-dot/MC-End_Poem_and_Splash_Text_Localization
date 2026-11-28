@@ -5,18 +5,18 @@
 
 ## 目录
 
-- [交接速览](#交接速览)
-- [项目边界](#项目边界)
-- [仓库结构](#仓库结构)
-- [文本文件技术规格](#文本文件技术规格)
-- [内容维护流程](#内容维护流程)
-- [发布流程](#发布流程)
-- [已知问题与待办](#已知问题与待办)
-- [账号、权限与安全](#账号权限与安全)
-- [排障速查](#排障速查)
-- [文档维护约定](#文档维护约定)
-- [交接清单](#交接清单)
-- [变更记录](#变更记录)
+- [交接速览](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#交接速览)
+- [项目边界](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#项目边界)
+- [仓库结构](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#仓库结构)
+- [文本文件技术规格](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#文本文件技术规格)
+- [内容维护流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#内容维护流程)
+- [发布流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#发布流程)
+- [已知问题与待办](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#已知问题与待办)
+- [账号、权限与安全](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#账号权限与安全)
+- [排障速查](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#排障速查)
+- [文档维护约定](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#文档维护约定)
+- [交接清单](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#交接清单)
+- [变更记录](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/HANDOFF.md#变更记录)
 
 ---
 
@@ -242,9 +242,10 @@
 | 新版本发布 | `CHANGELOG.md` 新版本段落、`README.md` 下载入口、本文件「现状」 |
 | 联系方式变化 | `README.md`、`docs/贡献指南.md`、本文件 |
 | 许可证变化（不建议） | `LICENSE`、`README.md`、`docs/贡献指南.md`、`CHANGELOG.md` |
+| 新增 / 删除章节 | 更新该文档的「目录」与相关交叉链接；涉及入口变化时同步 `README.md` 的文档索引 |
 | 仓库改名 / 转移 | README 徽章与链接、CHANGELOG、docs 内所有绝对 URL、本文件 |
 
-写作规范：中文全角标点、代码块标注语言、内部链接用相对路径、对外链接用完整 URL、不写占位符与本地路径。
+写作规范：中文全角标点、代码块标注语言、不写占位符与本地路径。跨文档链接用相对路径；**文档内的章节跳转（目录）用完整 GitHub URL**（如 `https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#项目简介`），否则 GitHub 手机 App 内点击不会跳转。新增章节或改动标题时，必须同步更新目录里的链接与锚点。
 
 ---
 
