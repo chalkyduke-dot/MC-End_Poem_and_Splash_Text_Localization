@@ -2,8 +2,8 @@
 
 **给 Minecraft Java 版玩家的终末之诗与闪烁标语简体中文汉化。** 替换游戏自带的两个文本文件即可生效，不需要安装模组。
 
-[![Minecraft Java Edition](https://img.shields.io/badge/Minecraft-Java%20Edition-3C8527?logo=minecraft&logoColor=white)](#兼容性)
-[![Language](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red)](#项目简介)
+[![Minecraft Java Edition](https://img.shields.io/badge/Minecraft-Java%20Edition-3C8527?logo=minecraft&logoColor=white)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#兼容性)
+[![Language](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#项目简介)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue)](LICENSE)
 [![Download](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Releases-orange)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest)
 
@@ -11,7 +11,9 @@
 
 ## 目录
 
-[项目简介](#项目简介) · [效果预览](#效果预览) · [项目特点](#项目特点) · [文件一览](#文件一览) · [快速开始](#快速开始) · [兼容性](#兼容性) · [仓库结构](#仓库结构) · [文档索引](#文档索引) · [参与贡献](#参与贡献) · [维护者与致谢](#维护者与致谢) · [许可证](#许可证) · [免责声明](#免责声明)
+[项目简介][toc-intro] · [文档索引][toc-docs] · [效果预览][toc-preview] · [项目特点][toc-features] · [文件一览][toc-files] · [快速开始][toc-quickstart] · [兼容性][toc-compat] · [仓库结构][toc-structure] · [参与贡献][toc-contribute] · [维护者与致谢][toc-maintainers] · [许可证][toc-license] · [免责声明][toc-disclaimer]
+
+> **提示**：在 GitHub 手机 App 内，目录锚点可能无法跳转（[App 已知问题](https://github.com/orgs/community/discussions/101163)），用浏览器打开本页即可正常使用；手机端也可以直接点下方「文档索引」进入各文档。
 
 ## 项目简介
 
@@ -25,6 +27,19 @@
 你只需要用本项目提供的文件替换游戏内的同名文本，就能在单人存档与多人游戏中看到中文。
 
 > **提示**：本项目是纯文本资源，不是模组，不需要 Forge / Fabric，也不会影响光影、优化模组或其他资源包。
+
+---
+
+## 文档索引
+
+| 文档 | 适合谁 | 内容 |
+|---|---|---|
+| [使用指南](docs/使用指南.md) | 玩家、服主 | 资源包与替换 jar 的完整步骤、服务器资源包、还原方法 |
+| [常见问题](docs/常见问题.md) | 玩家 | 安装后不生效、乱码、冲突、多人游戏、下载与更新 |
+| [翻译规范](docs/翻译规范.md) | 译者、校对者 | 文本格式要求、`§` 颜色代码、术语表、自检清单 |
+| [贡献指南](docs/贡献指南.md) | 所有贡献者 | 可以贡献什么、反馈渠道、Issue / PR 流程、版权与准则 |
+| [更新日志](CHANGELOG.md) | 所有人 | 每个版本的变更记录 |
+| [交接文档](HANDOFF.md) | 维护者 | 项目结构、维护与发布流程、已知问题与待办 |
 
 ---
 
@@ -161,19 +176,6 @@
 
 ---
 
-## 文档索引
-
-| 文档 | 适合谁 | 内容 |
-|---|---|---|
-| [使用指南](docs/使用指南.md) | 玩家、服主 | 资源包与替换 jar 的完整步骤、服务器资源包、还原方法 |
-| [常见问题](docs/常见问题.md) | 玩家 | 安装后不生效、乱码、冲突、多人游戏、下载与更新 |
-| [翻译规范](docs/翻译规范.md) | 译者、校对者 | 文本格式要求、`§` 颜色代码、术语表、自检清单 |
-| [贡献指南](docs/贡献指南.md) | 所有贡献者 | 可以贡献什么、反馈渠道、Issue / PR 流程、版权与准则 |
-| [更新日志](CHANGELOG.md) | 所有人 | 每个版本的变更记录 |
-| [交接文档](HANDOFF.md) | 维护者 | 项目结构、维护与发布流程、已知问题与待办 |
-
----
-
 ## 参与贡献
 
 欢迎任何形式的反馈与贡献，尤其是**译文校对**——如果你发现错译、漏译、用词不符合官方译名，或者有更好的标语创意，都欢迎告诉我们：
@@ -216,3 +218,16 @@
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 文档由 DeepSeek Harness 协助整理。
+
+[toc-intro]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#项目简介
+[toc-docs]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#文档索引
+[toc-preview]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#效果预览
+[toc-features]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#项目特点
+[toc-files]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#文件一览
+[toc-quickstart]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#快速开始
+[toc-compat]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#兼容性
+[toc-structure]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#仓库结构
+[toc-contribute]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#参与贡献
+[toc-maintainers]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#维护者与致谢
+[toc-license]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#许可证
+[toc-disclaimer]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#免责声明
