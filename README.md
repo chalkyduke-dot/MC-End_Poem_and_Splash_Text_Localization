@@ -16,7 +16,7 @@
 
 # 开发者:
 
-**ChalkyDuke**
+**ChalkyDuke,zzy89216-gif** 
 **QQ号**：366417957
 **QQ群**：1067323965
 **邮箱**：chalkyduke@outlook.com
