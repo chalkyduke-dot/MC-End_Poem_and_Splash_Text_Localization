@@ -10,4 +10,13 @@
 
 ---
 
-本项目遵循[AGPL-3.0](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization?tab=AGPL-3.0-1-ov-file#)开源协议
+本项目遵循[AGPL-3.0](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization?tab=AGPL-3.0-1-ov-file#)开源协议.
+
+---
+
+# 开发者:
+
+**ChalkyDuke**
+**QQ号**：366417957
+**QQ群**：1067323965
+**邮箱**：chalkyduke@outlook.com
