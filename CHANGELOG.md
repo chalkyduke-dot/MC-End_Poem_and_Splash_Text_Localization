@@ -50,7 +50,7 @@
 ### 新增
 
 - `end.txt`：终末之诗完整简体中文译本，共 151 行（76 行正文），保留原版两位说话人的 `§2` / `§3` 配色与 `§f§k§a§b` 故障特效，保留 `PLAYERNAME` 占位符 3 处。
-- `splashes.txt`：568 条闪烁标语简体中文版，覆盖原版主菜单标语并加入中文梗与彩蛋。
+- `splashes.txt`：568 条闪烁标语简体中文版，基于原版主菜单标语汉化，并加入中文梗与彩蛋。
 - `LICENSE`：GNU Affero General Public License v3.0（AGPL-3.0）。
 - `README.md`：项目简介、维护成员、社区反馈与许可证说明。
 - GitHub Release「汉化文件下载」，附件为 `end.txt` 与 `splashes.txt`。
