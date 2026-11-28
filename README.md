@@ -11,7 +11,18 @@
 
 ## 目录
 
-[项目简介][toc-intro] · [文档索引][toc-docs] · [效果预览][toc-preview] · [项目特点][toc-features] · [文件一览][toc-files] · [快速开始][toc-quickstart] · [兼容性][toc-compat] · [仓库结构][toc-structure] · [参与贡献][toc-contribute] · [维护者与致谢][toc-maintainers] · [许可证][toc-license] · [免责声明][toc-disclaimer]
+- [项目简介][toc-intro]
+- [文档索引][toc-docs]
+- [效果预览][toc-preview]
+- [项目特点][toc-features]
+- [文件一览][toc-files]
+- [快速开始][toc-quickstart]
+- [兼容性][toc-compat]
+- [仓库结构][toc-structure]
+- [参与贡献][toc-contribute]
+- [维护者与致谢][toc-maintainers]
+- [许可证][toc-license]
+- [免责声明][toc-disclaimer]
 
 > **提示**：在 GitHub 手机 App 内，目录锚点可能无法跳转（[App 已知问题](https://github.com/orgs/community/discussions/101163)），用浏览器打开本页即可正常使用；手机端也可以直接点下方「文档索引」进入各文档。
 
