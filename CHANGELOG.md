@@ -71,7 +71,7 @@
 | `839d9ce` | 2026-11-28 | Initial commit：添加 `LICENSE`、`README.md`、`.gitignore` |
 | `4e134b3` | 2026-11-28 | 更新 README，修正项目名（终末之石 → 终末之诗）；创建 tag `汉化` 并发布首个 Release |
 | `586337d` | 2026-11-28 | 重写 README：新增徽章、项目简介、维护成员、反馈渠道与许可证说明 |
-| 待发布 | 2026-11-28 | 文档体系重构：重写 README，新增 `docs/` 四份文档、`CHANGELOG.md`、`HANDOFF.md` 与 GitHub 模板（提交见 `git log`） |
+| `ad34c3d` | 2026-11-28 | 文档体系重构：重写 README，新增 `docs/` 四份文档、`CHANGELOG.md`、`HANDOFF.md` 与 GitHub 模板 |
 
 ---
 
