@@ -1,0 +1,82 @@
+# 更新日志
+
+本文件记录「终末之诗及闪烁标语汉化」项目的所有重要变更。
+
+格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
+
+> 版本约定：项目首个发布使用中文 tag `汉化`（Release「汉化文件下载」）。自本次文档重构起，后续发布建议使用 `vX.Y.Z` 形式的语义化 tag，发布规则见[交接文档](HANDOFF.md#发布流程)。
+
+## 版本对照
+
+| 版本 | 日期 | Tag / Release | 发布内容 |
+|---|---|---|---|
+| 1.0.0 | 2026-11-28 | [`汉化`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%B1%89%E5%8C%96) / 汉化文件下载 | `end.txt`、`splashes.txt` |
+
+---
+
+## 未发布
+
+本次文档体系重构完成后的内容，尚未归入新的 Release。
+
+### 新增
+
+- 新增 `docs/使用指南.md`：资源包与替换 jar 两种安装方式的完整步骤、多人服务器资源包下发、还原方法。
+- 新增 `docs/常见问题.md`：安装不生效、乱码、资源包冲突、版本兼容、下载与更新等常见问题。
+- 新增 `docs/翻译规范.md`：文件格式硬性要求、`§` 颜色代码说明、官方术语表、自检清单与提交流程。
+- 新增 `docs/贡献指南.md`：反馈渠道、Issue / PR 流程、审核标准、版权与行为准则。
+- 新增 `CHANGELOG.md`（本文件）与 `HANDOFF.md`（维护者交接文档）。
+- 新增 GitHub Issue 模板与 Pull Request 模板，规范问题反馈与贡献流程。
+
+### 变更
+
+- 重写 `README.md`：补充项目简介、效果预览、项目特点、文件一览、快速开始、兼容性表格、文档索引、免责声明，并加入 powered by dsh 标识。
+- 明确本项目许可证为 **AGPL-3.0**，并修正 README 中误写的 GPL-3.0 徽章与链接。
+
+### 修复
+
+- 修正 README 中指向错误仓库（`chalkyduke-dot/Minecraft-`）的 Releases 链接，改为本仓库的正确地址。
+- 修正 README 中指向失效的许可证链接锚点，改为指向仓库根目录的 `LICENSE` 文件。
+- 补充此前缺失的基岩版、网易中国版兼容性说明与多人游戏使用说明。
+
+---
+
+## 1.0.0 - 2026-11-28
+
+首个公开发布，对应 tag [`汉化`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%B1%89%E5%8C%96)（Release「汉化文件下载」）。
+
+### 新增
+
+- `end.txt`：终末之诗完整简体中文译本，共 151 行（76 行正文），保留原版两位说话人的 `§2` / `§3` 配色与 `§f§k§a§b` 故障特效，保留 `PLAYERNAME` 占位符 3 处。
+- `splashes.txt`：568 条闪烁标语简体中文版，覆盖原版主菜单标语并加入中文梗与彩蛋。
+- `LICENSE`：GNU Affero General Public License v3.0（AGPL-3.0）。
+- `README.md`：项目简介、维护成员、社区反馈与许可证说明。
+- GitHub Release「汉化文件下载」，附件为 `end.txt` 与 `splashes.txt`。
+
+### 已知问题
+
+- `splashes.txt` 中有 2 条重复标语（`Minecraft!`、`似曾相识！`），是否有意保留待确认。
+- `splashes.txt` 有 20 行行尾带多余制表符（Tab），行号见交接文档；清理前需确认不影响彩蛋行。
+- 两个文本文件末尾均无换行符，不影响游戏内生效，但不利于后续 diff 与自动化校验。
+- 尚未提供可直接导入的资源包 zip，也没有自动化校验脚本与 CI。
+- 尚未确认 `splashes.txt` 对应的原版基线版本，后续更新原版标语时需先核对。
+
+> 以上问题的处理计划与优先级见[交接文档 · 已知问题与待办](HANDOFF.md#已知问题与待办)。
+
+---
+
+## 历史提交
+
+| 提交 | 日期 | 说明 |
+|---|---|---|
+| `839d9ce` | 2026-11-28 | Initial commit：添加 `LICENSE`、`README.md`、`.gitignore` |
+| `4e134b3` | 2026-11-28 | 更新 README，修正项目名（终末之石 → 终末之诗）；创建 tag `汉化` 并发布首个 Release |
+| `586337d` | 2026-11-28 | 重写 README：新增徽章、项目简介、维护成员、反馈渠道与许可证说明 |
+| 待发布 | 2026-11-28 | 文档体系重构：重写 README，新增 `docs/` 四份文档、`CHANGELOG.md`、`HANDOFF.md` 与 GitHub 模板（提交见 `git log`） |
+
+---
+
+## 链接
+
+- Releases：<https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases>
+- Issues：<https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/issues>
+- 仓库：<https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization>

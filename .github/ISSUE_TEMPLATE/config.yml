@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用指南
+    url: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md
+    about: 资源包与替换 jar 的完整安装步骤、服务器下发与还原方法
+  - name: 常见问题
+    url: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.md
+    about: 安装不生效、乱码、版本兼容等问题的解答
+  - name: 更新日志
+    url: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/CHANGELOG.md
+    about: 查看每个版本改了什么

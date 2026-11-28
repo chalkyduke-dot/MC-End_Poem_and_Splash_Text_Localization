@@ -1,0 +1,81 @@
+name: 🐞 问题反馈
+description: 报告安装、显示或兼容性问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先查看 [使用指南](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97.md) 与 [常见问题](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.md)，很多问题已有现成答案。
+
+  - type: input
+    id: mc-version
+    attributes:
+      label: Minecraft 版本
+      description: 请填写完整版本号，例如 1.21.4。
+      placeholder: 例如 1.21.4
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-method
+    attributes:
+      label: 安装方式
+      options:
+        - 资源包覆盖
+        - 直接替换版本 jar 内文件
+        - 服务器资源包下发
+        - 其他 / 不确定
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client-type
+    attributes:
+      label: 客户端类型
+      options:
+        - 官方启动器（Java 版）
+        - 第三方启动器 / 整合包
+        - 网易中国版
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 现象是什么？例如「主菜单标语仍是英文」「终末之诗显示乱码」。
+      placeholder: 请尽量具体描述你看到的现象
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 按顺序写出你做了什么，方便定位问题。
+      placeholder: |
+        1. 下载了……
+        2. 将文件放入……
+        3. 启动游戏后……
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图或补充信息
+      description: 可拖入截图；如有报错日志可粘贴关键部分。请勿粘贴个人信息或账号凭据。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读使用指南与常见问题，确认不是已知问题。
+          required: true
+        - label: 我使用的是 Java 版（基岩版不适用本项目）。
+          required: true
