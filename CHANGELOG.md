@@ -10,16 +10,19 @@
 
 | 版本 | 日期 | Tag / Release | 发布内容 |
 |---|---|---|---|
+| 1.1.0 | 2026-11-28 | `v1.1.0` / 汉化 v1.1.0 | 23 个全版本资源包 zip（1.13 – 26.3）、`end.txt`、`splashes.txt` |
 | 1.0.0 | 2026-11-28 | [`汉化`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%B1%89%E5%8C%96) / 汉化文件下载 | `end.txt`、`splashes.txt` |
 
 ---
 
-## 未发布
+## 1.1.0 - 2026-11-28
 
-本次文档体系重构完成后的内容，尚未归入新的 Release。
+首个语义化版本发布：文档体系重构完成，并补齐全版本现成资源包。
 
 ### 新增
 
+- **全版本现成资源包**：Releases 提供 23 个资源包 zip（`end-splash-cn-<版本区间>.zip`），按 `pack_format` 分好版本，覆盖 Java 版 1.13 – 26.3，下载对应版本直接导入 `.minecraft/resourcepacks/` 即可，无需自己组包。
+- 新增 `scripts/build_packs.py`：资源包构建脚本，按内置 `pack_format` 对照表生成全部版本 zip，发布时复用，保证包与文本内容一致。
 - 新增 `docs/使用指南.md`：资源包与替换 jar 两种安装方式的完整步骤、多人服务器资源包下发、还原方法。
 - 新增 `docs/常见问题.md`：安装不生效、乱码、资源包冲突、版本兼容、下载与更新等常见问题。
 - 新增 `docs/翻译规范.md`：文件格式硬性要求、`§` 颜色代码说明、官方术语表、自检清单与提交流程。
@@ -40,6 +43,7 @@
 - 修正 README 中指向错误仓库（`chalkyduke-dot/Minecraft-`）的 Releases 链接，改为本仓库的正确地址。
 - 修正 README 中指向失效的许可证链接锚点，改为指向仓库根目录的 `LICENSE` 文件。
 - 补充此前缺失的基岩版、网易中国版兼容性说明与多人游戏使用说明。
+- **修正 `pack_format` 数值错误**：README 示例与使用指南对照表共 5 处数值有误（1.20.3–1.20.4 应为 26、1.20.5–1.20.6 应为 41、1.21–1.21.1 应为 48、1.21.2–1.21.3 应为 57、1.21.4 应为 61），已按 [Minecraft Wiki · Pack format](https://minecraft.wiki/w/Pack_format) 全部修正，对照表扩展为 1.13 – 26.3 完整覆盖。
 
 ---
 

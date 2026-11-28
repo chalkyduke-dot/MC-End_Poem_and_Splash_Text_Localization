@@ -91,6 +91,7 @@
 | 全量闪烁标语 | 568 条，基于原版标语汉化，并加入中文梗与彩蛋 |
 | 玩家名自动替换 | 文本中的 `PLAYERNAME` 占位符由游戏自动替换为你的玩家名 |
 | 两种安装方式 | 资源包覆盖（推荐）或直接替换版本 jar 内的文本文件 |
+| 全版本资源包 | Releases 提供 23 组按 `pack_format` 分好版本的现成资源包 zip（Java 版 1.13 – 26.3），下载对应版本组直接导入，无需自己组包 |
 | 编码规范 | UTF-8 无 BOM、LF 换行，避免游戏内乱码 |
 | 开源可修改 | AGPL-3.0 许可，欢迎校对、润色与再分发（请保留署名） |
 
@@ -103,20 +104,28 @@
 | [`end.txt`](end.txt) | 终末之诗简体中文译本 | 151 行（76 行正文） | `assets/minecraft/texts/end.txt` |
 | [`splashes.txt`](splashes.txt) | 闪烁标语简体中文版 | 568 条，一行一条 | `assets/minecraft/texts/splashes.txt` |
 
+> 这两个文件就是全部汉化内容。[Releases](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest) 还提供按版本分组的 23 个现成资源包 zip（已包含上面两个文件与 `pack.mcmeta`），以及可直接下载的两个原始文本文件。
+
 ---
 
 ## 快速开始
 
 ### 第一步：下载文件
 
-- 前往 [Releases](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest) 下载 `end.txt` 与 `splashes.txt`；
+最省事：前往 [Releases](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest)，按你的游戏版本下载对应的**现成资源包 zip**（如玩 1.21.4 就下 `end-splash-cn-1.21.4.zip`），直接拖进 `.minecraft/resourcepacks/` 即可，见方式一第 3 步。
+
+没有对应版本的现成包、或想自己组包时，下载 `end.txt` 与 `splashes.txt` 两个原始文件：
+
+- 从 [Releases](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest) 附件下载；
 - 或者直接下载仓库中的最新版本：[`end.txt`](https://raw.githubusercontent.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/main/end.txt)、[`splashes.txt`](https://raw.githubusercontent.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/main/splashes.txt)。
 
 ### 第二步：任选一种安装方式
 
 **方式一：资源包覆盖（推荐，Java 版 1.13 及以上）**
 
-把两个文本按原路径放进资源包，再在游戏里启用即可，不改动游戏文件：
+**懒人路线（推荐）**：Releases 里的资源包 zip 已经组好（`pack.mcmeta` + 两个文本文件，`pack_format` 已按版本分好），下载后直接复制到 `.minecraft/resourcepacks/`，进游戏启用即可，跳过后面的组包步骤。
+
+**自己组包**：没有对应版本的现成包、或要改文本内容时，把两个文本按原路径放进资源包：
 
 ```text
 终末之诗汉化包/
@@ -132,13 +141,13 @@
 ```json
 {
   "pack": {
-    "pack_format": 46,
+    "pack_format": 61,
     "description": "§a终末之诗及闪烁标语汉化"
   }
 }
 ```
 
-> 上例中的 `46` 对应 1.21.4，`pack_format` 必须按你的游戏版本修改，对照表见[使用指南](docs/使用指南.md)与 [Minecraft Wiki](https://minecraft.wiki/w/Pack_format)。压缩成 zip 时，根目录必须直接是 `pack.mcmeta` 和 `assets/`，不能再多套一层文件夹。
+> 上例中的 `61` 对应 1.21.4，`pack_format` 必须按你的游戏版本修改，完整对照表（1.13 – 26.3）见[使用指南](docs/使用指南.md)，更高版本以 [Minecraft Wiki](https://minecraft.wiki/w/Pack_format) 为准。压缩成 zip 时，根目录必须直接是 `pack.mcmeta` 和 `assets/`，不能再多套一层文件夹。
 
 **方式二：直接替换版本 jar 内的文本**
 
@@ -159,7 +168,8 @@
 
 | 平台 / 版本 | 支持情况 |
 |---|---|
-| Java 版 1.13 及以上 | ✅ 推荐资源包方式，最省事、可随时开关 |
+| Java 版 1.13 – 26.3 | ✅ 有现成资源包 zip（23 个版本组，Releases 下载），直接导入 |
+| Java 版 1.13 及以上（含更新版本） | ✅ 资源包方式最省事、可随时开关；更高版本查 [pack_format 对照表](docs/使用指南.md) |
 | Java 版 1.7 – 1.12 | ⚠️ 可尝试直接替换版本 jar 内文本，未逐一验证 |
 | 多人游戏 | ✅ 客户端生效；每位玩家需各自安装，服主也可用服务器资源包下发 |
 | 模组 / 光影 / 其他资源包 | ✅ 纯文本资源，无代码冲突；同名文本按资源包加载顺序覆盖 |
@@ -184,6 +194,8 @@
 ├── .github/
 │   ├── ISSUE_TEMPLATE/            Issue 表单（问题反馈 / 翻译建议）
 │   └── PULL_REQUEST_TEMPLATE.md   PR 模板
+├── scripts/
+│   └── build_packs.py             资源包构建脚本：按 pack_format 表生成全部版本 zip（发布用）
 └── docs/
     ├── 使用指南.md                两种安装方式与还原、服务器下发
     ├── 常见问题.md                不生效、乱码、兼容性等 FAQ

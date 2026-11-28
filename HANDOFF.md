@@ -1,7 +1,7 @@
 # 交接文档
 
 > 面向接手本项目的维护者：读完本文，你应当能够独立完成文本维护、校对、发布与问题排查。
-> 最后更新：2026-11-28 ｜ 对应版本：1.0.0（tag `汉化`）
+> 最后更新：2026-11-28 ｜ 对应版本：1.1.0（tag `v1.1.0`）
 
 ## 目录
 
@@ -29,10 +29,10 @@
 | 仓库 | <https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization> |
 | 默认分支 | `main` |
 | 许可证 | **AGPL-3.0**（以根目录 `LICENSE` 为准，历史 README 曾误写为 GPL-3.0） |
-| 当前发布 | tag `汉化` / Release「汉化文件下载」（2026-11-28），附件 `end.txt`、`splashes.txt` |
+| 当前发布 | tag `v1.1.0` / Release「汉化 v1.1.0」（2026-11-28），附件：23 个全版本资源包 zip（1.13 – 26.3）+ `end.txt`、`splashes.txt`；首个发布保留为 tag `汉化` /「汉化文件下载」 |
 | 维护者 | ChalkyDuke（原作者 & 核心开发）、zzy89216-gif（代码扩容 & 开源适配） |
 | 反馈渠道 | GitHub Issues、QQ 群 1067323965、QQ 366417957、chalkyduke@outlook.com |
-| 构建系统 | 无。项目是纯文本资源，不涉及编译、打包或依赖安装 |
+| 构建系统 | 无编译器。发布时用 `python3 scripts/build_packs.py <版本号>` 生成全部版本资源包 zip（依赖仅 Python 标准库），产物放 `dist/`（git 忽略），上传到 Release 后本地可删 |
 | 常用工具 | `git`、任意文本编辑器（需支持 UTF-8 无 BOM / LF）、`python3`（校验脚本用）、Minecraft Java 版客户端（实测） |
 
 ---
@@ -67,6 +67,8 @@
 ├── .github/
 │   ├── ISSUE_TEMPLATE/       Issue 模板：问题反馈、翻译建议
 │   └── PULL_REQUEST_TEMPLATE.md
+├── scripts/
+│   └── build_packs.py        资源包构建脚本：按内置 pack_format 表生成全部版本 zip（发布用）
 └── docs/
     ├── 使用指南.md           两种安装方式、服务器下发、还原方法
     ├── 常见问题.md           不生效、乱码、冲突、版本等 FAQ
@@ -74,7 +76,7 @@
     └── 贡献指南.md           反馈渠道、Issue / PR 流程、版权与准则
 ```
 
-> 仓库中没有任何脚本、构建产物或依赖文件；不要为了「看起来专业」而引入不必要的构建系统。
+> 仓库里唯一的脚本是 `scripts/build_packs.py`（发布时生成资源包 zip，仅用 Python 标准库）；不要为了「看起来专业」而引入编译、依赖安装等不必要的构建系统。
 
 ---
 
@@ -144,8 +146,9 @@
 ### 现状
 
 - 首个发布：tag `汉化`，Release 名称「汉化文件下载」，发布于 2026-11-28，附件为 `end.txt`、`splashes.txt`。
-- 该 tag 使用中文，不符合语义化版本；**保留它，不要移动或删除**，后续发布另打新 tag。
-- **已知瑕疵**：tag `汉化` 指向 `4e134b3`，该提交只改了 README，`end.txt` / `splashes.txt` 直到同日 `d4e2b5a` 才入库，Release 附件是手动上传的。因此「Download ZIP」源码包不含文本文件，下载应使用 Release 附件或 `main` 分支。后续发布请让 tag 指向包含内容文件的提交。
+- 当前最新：tag `v1.1.0`，Release 名称「汉化 v1.1.0」，发布于 2026-11-28，附件为 23 个全版本资源包 zip（Java 版 1.13 – 26.3）+ `end.txt`、`splashes.txt`，tag 指向包含全部内容的提交。
+- 中文 tag `汉化` 不符合语义化版本；**保留它，不要移动或删除**，后续发布继续打 `vX.Y.Z` 新 tag。
+- **已知瑕疵**：tag `汉化` 指向 `4e134b3`，该提交只改了 README，`end.txt` / `splashes.txt` 直到同日 `d4e2b5a` 才入库，Release 附件是手动上传的。因此旧 Release 的「Download ZIP」源码包不含文本文件，下载应使用 Release 附件或 `main` 分支。后续发布请让 tag 指向包含内容文件的提交。
 
 ### 建议流程
 
@@ -162,20 +165,22 @@
    git tag -a v1.1.0 -m "1.1.0: 校对终末之诗并清理重复标语"
    git push origin v1.1.0
    ```
-5. **创建 Release**：GitHub → Releases → Draft a new release → 选择新 tag → 标题写 `汉化 vX.Y.Z` → 说明从 CHANGELOG 复制对应段落 → 上传附件 `end.txt`、`splashes.txt`（若已提供资源包 zip，一并上传）→ 发布。
-6. **发布后核对**：
+5. **构建资源包**：`python3 scripts/build_packs.py vX.Y.Z`，在 `dist/` 生成 23 个现成 zip（包内 `description` 会带版本号）。若游戏出现新版本，先按 Wiki 在脚本 `PACK_FORMATS` 表与使用指南对照表中补一行，再重新生成。
+6. **创建 Release**：GitHub → Releases → Draft a new release → 选择新 tag → 标题写 `汉化 vX.Y.Z` → 说明从 CHANGELOG 复制对应段落 → 上传附件：`dist/` 全部 zip + `end.txt` + `splashes.txt`（25 个文件可一次全选上传）→ 发布。
+7. **发布后核对**：
    - `releases/latest` 能打开且附件可下载；
    - README 的下载徽章/链接、`docs/使用指南.md` 中的下载说明正常；
-   - 新 tag 与 CHANGELOG 中的版本号一致。
-7. **可选改进**：用 GitHub Actions 在打 tag 时自动校验文本规格并创建 Release，减少手工步骤（见待办）。
+   - 新 tag 与 CHANGELOG 中的版本号一致；
+   - 抽查 1 个 zip：根目录结构、`pack_format` 数值、两个文本与仓库源文件哈希一致。
+8. **可选改进**：用 GitHub Actions 在打 tag 时自动校验文本规格、构建资源包并创建 Release，减少手工步骤（见待办）。
 
 ### 发布物约定
 
 | 附件 | 必需 | 说明 |
 |---|---|---|
+| `end-splash-cn-<版本区间>.zip` | ✅ | 每个 `pack_format` 区间一个，当前 23 个（Java 版 1.13 – 26.3）；包内含 `pack.mcmeta` 与 `assets/minecraft/texts/` 两个文本，玩家可直接导入 |
 | `end.txt` | ✅ | 与 `main` 分支内容一致 |
 | `splashes.txt` | ✅ | 与 `main` 分支内容一致 |
-| `终末之诗汉化资源包.zip` | 建议后续提供 | 含 `pack.mcmeta`、`pack.png` 与 `assets/minecraft/texts/`，玩家可直接导入 |
 
 ---
 
@@ -189,15 +194,15 @@
 | P1 | 确认 `splashes.txt` 基线版本 | 当前 568 条对应哪个原版版本未记录。建议在 README / 本文件中标注「基于 Java 版 X.Y.Z 的标语列表」，方便后续跟随原版更新 |
 | P2 | 清理行尾制表符，统一末尾换行策略 | 20 行行尾带制表符（行号 335、465–467、477、493–506、568）；两个文件末尾目前均无换行。若改为「以单个换行结尾」，需同步更新翻译规范、自检清单与校验脚本 |
 | P2 | 终末之诗全文校对 | 对照英文原版逐段复核错译、漏译、语气与专有名词，建议双人交叉校对 |
-| P2 | 增加自动化校验与 CI | 提供 `tools/check_texts.py`（编码、BOM、CRLF、`§` 代码、`PLAYERNAME`、重复行、行尾空白）并在 push / PR 时运行 |
-| P2 | 提供可直接导入的资源包 zip | 附带 `pack.mcmeta` 与 `pack.png`，在 Release 与 README 中提供下载 |
+| P2 | 增加自动化校验与 CI | 提供 `tools/check_texts.py`（编码、BOM、CRLF、`§` 代码、`PLAYERNAME`、重复行、行尾空白）并在 push / PR 时运行；也可用 `scripts/build_packs.py` 的包内哈希抽查代替部分检查 |
+| P2 | 游戏出新版本时同步资源包 | Minecraft 发布新版本 → 查 [Wiki · Pack format](https://minecraft.wiki/w/Pack_format) → 在 `scripts/build_packs.py` 的 `PACK_FORMATS` 与 `docs/使用指南.md` 对照表各补一行 → 重新构建并补发 Release（或新增 Release） |
 | P3 | 网易中国版适配调研 | 确认其目录结构、是否支持资源包覆盖 `texts`，再决定是否支持及如何写文档 |
 | P3 | 英文 README / 英文摘要 | 便于海外玩家与贡献者了解项目（可选） |
 | P3 | 发布自动化 | GitHub Actions：打 tag 时校验文本并自动创建 Release、上传附件 |
 | P3 | 更新 GitHub 仓库简介与 topics | 仓库管理员权限才能修改。简介建议：`Minecraft Java 版终末之诗与闪烁标语简体中文汉化｜替换游戏文本文件即可使用，无需安装模组｜暂不支持基岩版`；topics 建议：`minecraft`、`java-edition`、`localization`、`chinese-simplified`、`resource-pack`、`end-poem`、`splash-texts`、`minecraft-translation` |
 | P3 | 补充 Release 说明模板 | 统一每版发布说明的结构，减少遗漏 |
 
-> 已在本轮文档重构中完成：修正 README 错误链接与许可证名称、补充兼容性与多人说明、新增完整文档体系、新增 Issue / PR 模板。
+> 已在本轮文档重构与 v1.1.0 发布中完成：修正 README 错误链接与许可证名称、补充兼容性与多人说明、新增完整文档体系、新增 Issue / PR 模板、**修正 5 处 `pack_format` 数值错误**、**提供 23 个全版本现成资源包 zip（1.13 – 26.3）与构建脚本 `scripts/build_packs.py`**。
 
 ---
 
@@ -223,7 +228,7 @@
 | 替换后游戏内没变化 | 资源包未启用、放错目录、zip 多套了一层文件夹 | 检查「选项 → 资源包」是否启用；确认压缩包根目录直接是 `assets/` 与 `pack.mcmeta` |
 | 闪烁标语仍是英文 | 只替换了 `end.txt`，或资源包未覆盖 `splashes.txt` | 确认两个文件都在 `assets/minecraft/texts/` 下 |
 | 文字乱码 | 保存成了 GBK / UTF-8 with BOM / CRLF | 用编辑器另存为 UTF-8 无 BOM、LF |
-| 资源包显示「不兼容」 | `pack_format` 与游戏版本不符 | 按 [Minecraft Wiki](https://minecraft.wiki/w/Pack_format) 修改 `pack_format` |
+| 资源包显示「不兼容」 | `pack_format` 与游戏版本不符 | 优先从 Releases 换对应游戏版本的现成 zip；自己组包的按 [Minecraft Wiki](https://minecraft.wiki/w/Pack_format) 修改 `pack_format` |
 | 游戏升级后失效 | 升级覆盖了版本 jar 内的文本 | 资源包方式重新启用；jar 方式重新替换 |
 | 多人服务器只有自己看到中文 | 文本是客户端资源 | 每位玩家各自安装，或服主用服务器资源包下发 |
 | `§` 代码直接显示出来 | 资源包/替换的文件未被正确读取，或用了错误的文本 | 核对文件路径与编码，确认没有把 `§` 转义成 `&` |
@@ -269,3 +274,4 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-11-28 | 创建交接文档；整理仓库结构、文本规格、维护与发布流程、已知问题与待办、权限安全、排障速查与交接清单 |
+| 2026-11-28 | v1.1.0：新增 `scripts/build_packs.py` 与 23 个全版本资源包（1.13 – 26.3）；修正 5 处 `pack_format` 数值错误；发布流程补充构建与抽查步骤；「提供资源包 zip」待办已完成 |
