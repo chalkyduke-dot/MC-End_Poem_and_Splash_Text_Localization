@@ -2,9 +2,9 @@
 
 **Minecraft Java 版终末之诗与闪烁标语的简体中文汉化。** 替换两个文本文件即可生效，纯文本资源，不需要模组。
 
-[![Minecraft Java Edition](https://img.shields.io/badge/Minecraft-Java%20Edition-3C8527?logo=minecraft&logoColor=white)]
-[![Language](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red)]
-[![License](https://img.shields.io/badge/License-AGPL--3.0-blue)]
+[![Minecraft Java Edition](https://img.shields.io/badge/Minecraft-Java%20Edition-3C8527?logo=minecraft&logoColor=white)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization)
+[![Language](https://img.shields.io/badge/Language-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-red)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization)
+[![License](https://img.shields.io/badge/License-AGPL--3.0-blue)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/LICENSE)
 [![Download](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Releases-orange)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/latest)
 
 ---
