@@ -34,6 +34,6 @@
 
 ## ⚖️ 开源与许可证
 
-本项目遵循 **GNU General Public License v3.0 (GPL-3.0)**。
+本项目遵循 [GNU General Public License v3.0 (GPL-3.0)](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization?tab=AGPL-3.0-1-ov-file#)。
 
 在使用、修改或再分发本项目时，请务必保留原作者及贡献者的版权声明，并遵守 GPL-3.0 协议的相关要求。
