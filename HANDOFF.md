@@ -145,6 +145,7 @@
 
 - 首个发布：tag `汉化`，Release 名称「汉化文件下载」，发布于 2026-11-28，附件为 `end.txt`、`splashes.txt`。
 - 该 tag 使用中文，不符合语义化版本；**保留它，不要移动或删除**，后续发布另打新 tag。
+- **已知瑕疵**：tag `汉化` 指向 `4e134b3`，该提交只改了 README，`end.txt` / `splashes.txt` 直到同日 `d4e2b5a` 才入库，Release 附件是手动上传的。因此「Download ZIP」源码包不含文本文件，下载应使用 Release 附件或 `main` 分支。后续发布请让 tag 指向包含内容文件的提交。
 
 ### 建议流程
 
