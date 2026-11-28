@@ -24,8 +24,6 @@
 - [许可证][toc-license]
 - [免责声明][toc-disclaimer]
 
-> **提示**：在 GitHub 手机 App 内，目录锚点可能无法跳转（[App 已知问题](https://github.com/orgs/community/discussions/101163)），用浏览器打开本页即可正常使用；手机端也可以直接点下方「文档索引」进入各文档。
-
 ## 项目简介
 
 在 Minecraft Java 版里，击败末影龙后缓缓滚动的那首长诗叫**终末之诗**（End Poem），主菜单标题旁随机闪现的黄色短句叫**闪烁标语**（Splash Text）。这两段文字一直只以英文原文呈现，官方中文语言包并不翻译它们。
