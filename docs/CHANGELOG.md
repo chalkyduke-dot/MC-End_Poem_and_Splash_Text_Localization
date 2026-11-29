@@ -10,7 +10,7 @@
 
 | 版本 | 日期 | Tag / Release | 发布内容 |
 |---|---|---|---|
-| 1.0-日本語版 | 2026-11-29 |`v1.1.0`|---|
+| 1.0-日本語版 | 2026-11-29 | `v1.0-日本語版` | 使用ai翻译为日本語，现将两个文本文件打包为一个压缩包，暂时仅提供文本文件，资源包暂不发布|
 | 1.1.0 | 2026-11-28 | `v1.1.0` / 汉化 v1.1.0 | 23 个全版本资源包 zip（1.13 – 26.3）、`end.txt`、`splashes.txt` |
 | 1.0.0 | 2026-11-28 | [`汉化`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%B1%89%E5%8C%96) / 汉化文件下载 | `end.txt`、`splashes.txt` |
 
