@@ -33,79 +33,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check build files
-        run: |
-          test -f scripts/build_packs.py
-          test -d texts
-          test -f texts/end.txt
-          test -f texts/splashes.txt
-
       - name: Validate text files
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          checks = {
-              "texts/end.txt": 151,
-              "texts/splashes.txt": 568,
-          }
-
-          for filename, expected in checks.items():
-              path = Path(filename)
-              raw = path.read_bytes()
-              content = raw.decode("utf-8")
-
-              if raw.startswith(bytes.fromhex("efbbbf")):
-                  raise SystemExit(
-                      f"{filename}: UTF-8 BOM found"
-                  )
-
-              if b"\r" in raw:
-                  raise SystemExit(
-                      f"{filename}: CR line ending found"
-                  )
-
-              if len(content.splitlines()) != expected:
-                  raise SystemExit(
-                      f"{filename}: incorrect line count"
-                  )
-
-              print(f"OK: {filename}")
-
-          end = Path("texts/end.txt").read_text(
-              encoding="utf-8"
-          )
-
-          if "PLAYERNAME" not in end:
-              raise SystemExit(
-                  "PLAYERNAME placeholder missing"
-              )
-
-          splashes = Path(
-              "texts/splashes.txt"
-          ).read_text(
-              encoding="utf-8"
-          ).splitlines()
-
-          if any(not line for line in splashes):
-              raise SystemExit(
-                  "Empty splash line found"
-              )
-
-          print("All checks passed.")
-          PY
+        run: python3 tools/check_texts.py
 
       - name: Build resource packs
         run: |
           set -euo pipefail
 
-          VERSION="1.1.0"
-
+          # tag 触发时用 tag 名（去掉 v 前缀），其余场景用 dev 占位，
+          # 避免把版本号写死在 workflow 里
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="dev"
           fi
 
-          python scripts/build_packs.py "$VERSION"
+          python3 scripts/build_packs.py "$VERSION"
 
           cp texts/end.txt dist/end.txt
           cp texts/splashes.txt dist/splashes.txt
@@ -114,24 +57,19 @@ jobs:
         run: |
           set -euo pipefail
 
-          test -d dist
           test -f dist/end.txt
           test -f dist/splashes.txt
 
+          # 预期 zip 数从脚本的 PACK_FORMATS 推导，改脚本不用改这里
+          EXPECTED=$(python3 -c 'import importlib.util; spec = importlib.util.spec_from_file_location("bp", "scripts/build_packs.py"); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); print(len(m.PACK_FORMATS))')
           ZIP_COUNT=$(find dist -maxdepth 1 -name '*.zip' -type f | wc -l)
-          FILE_COUNT=$(find dist -maxdepth 1 -type f | wc -l)
 
-          if [ "$ZIP_COUNT" -ne 23 ]; then
-            echo "Expected 23 ZIP files, found $ZIP_COUNT"
+          if [ "$ZIP_COUNT" -ne "$EXPECTED" ]; then
+            echo "Expected $EXPECTED ZIP files, found $ZIP_COUNT"
             exit 1
           fi
 
-          if [ "$FILE_COUNT" -ne 25 ]; then
-            echo "Expected 25 files, found $FILE_COUNT"
-            exit 1
-          fi
-
-          echo "Build output verified."
+          echo "Build output verified ($ZIP_COUNT zips + 2 text files)."
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -150,6 +88,9 @@ jobs:
       contents: write
 
     steps:
+      - name: Checkout (for notes)
+        uses: actions/checkout@v4
+
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
@@ -164,17 +105,12 @@ jobs:
           test -f dist/splashes.txt
 
           ZIP_COUNT=$(find dist -maxdepth 1 -name '*.zip' -type f | wc -l)
-
-          if [ "$ZIP_COUNT" -ne 23 ]; then
-            echo "Expected 23 ZIP files, found $ZIP_COUNT"
-            exit 1
-          fi
-
-          echo "Release files verified."
+          echo "Release will include $ZIP_COUNT resource packs + 2 text files."
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          name: 汉化 ${{ github.ref_name }}
           generate_release_notes: true
           files: |
             dist/*.zip

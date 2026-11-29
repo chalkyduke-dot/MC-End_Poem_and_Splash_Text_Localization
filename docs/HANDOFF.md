@@ -1,7 +1,7 @@
 # 交接文档
 
 > 面向接手本项目的维护者：读完本文可独立完成文本维护、校对、发布与排查。
-> 最后更新：2026-11-28 ｜ 对应版本：1.1.0（tag `v1.1.0`）
+> 最后更新：2026-11-29 ｜ 对应版本：1.1.1（tag `v1.1.1`）
 
 ## 目录
 
@@ -23,12 +23,12 @@
 |---|---|
 | 项目 | 终末之诗及闪烁标语汉化（Minecraft **Java 版**，`end.txt` + `splashes.txt` 的简体中文版） |
 | 仓库 | <https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization>，分支 `main`，许可证 **AGPL-3.0**（以 `LICENSE` 为准） |
-| 当前发布 | tag `v1.1.0` / Release「汉化 v1.1.0」：23 个全版本资源包 zip（1.13 – 26.3）+ `end.txt`、`splashes.txt` |
+| 当前发布 | tag `v1.1.1` / Release「汉化 v1.1.1」：23 个全版本资源包 zip（1.13 – 26.3）+ `end.txt`、`splashes.txt` |
 | 维护者 | ChalkyDuke（原作者 & 核心开发：翻译）、zzy89216-gif（核心开发：文档、构建与发布） |
 | 反馈渠道 | Issues、QQ 群 1067323965、QQ 366417957、chalkyduke@outlook.com |
 | 工具 | `git`、支持 UTF-8 无 BOM / LF 的编辑器、`python3`（构建脚本与校验只用标准库）、Java 客户端（实测） |
 
-仓库结构：根目录只有 `README.md`（主页）、`LICENSE`、`.gitignore`；`texts/` 两个汉化文本；`docs/` 六份文档（使用指南、常见问题、翻译规范、贡献指南、更新日志、本文件）；`.github/` Issue 与 PR 模板；`scripts/build_packs.py` 资源包构建脚本（全仓唯一脚本，勿引入编译/依赖等构建系统）。
+仓库结构：根目录只有 `README.md`（主页）、`README.en.md` / `README.ja.md`（英文 / 日语版）、`LICENSE`、`.gitignore`；`texts/` 两个汉化文本；`docs/` 六份文档（使用指南、常见问题、翻译规范、贡献指南、更新日志、本文件）；`.github/` Issue 与 PR 模板；`scripts/build_packs.py` 资源包构建脚本、`tools/check_texts.py` 文本校验脚本（CI 共用，勿引入编译/依赖等构建系统）。
 
 ## 项目边界
 
@@ -43,9 +43,9 @@
 |---|---|
 | 两者共同 | 游戏内路径 `assets/minecraft/texts/`；UTF-8 **无 BOM**；LF 换行；末尾**无**换行（与基线一致，勿追加空行）；不加入不可见字符；不手动折行（游戏自动折行） |
 | `end.txt` | 151 行 = 76 行正文（行首 `§2` / `§3` 区分说话人）+ 72 行单空格分隔行 + 3 行空行（14 / 30 / 38）；`PLAYERNAME` 3 处（第 3 / 67 / 79 行），禁止翻译、增删或改写；最长行 148 字符（第 103 行），改后勿超过 |
-| `splashes.txt` | 568 行，一行一条，**不能有空行**；新增 ≤ 32 字符（建议 20 内）；已有 2 条重复（`Minecraft!`、`似曾相识！`）与 20 行行尾 Tab（335、465–467、477、493–506、568），属待办，勿顺手改 |
+| `splashes.txt` | 566 行，一行一条，**不能有空行**；新增 ≤ 32 字符（建议 20 内）；彩蛋「第552个闪烁标语!」在第 552 行、「恭喜你，看到了最后一条闪烁标语!」在第 566 行（末行），勿移动 |
 
-统计数字（76 行、568 条等）变化时，同步更新 `README.md`、`CHANGELOG.md` 与本文件。
+统计数字（76 行、566 条等）变化时，同步更新 `README.md`、`CHANGELOG.md`、`tools/check_texts.py` 基线常量与本文件。
 
 ## 维护流程
 
@@ -55,7 +55,7 @@
 
 ## 发布流程
 
-**现状**：首个发布为 tag `汉化`（「汉化文件下载」，2026-11-28，附件 `end.txt` / `splashes.txt`）——该 tag 不符合语义化版本，**保留勿动**，且指向 `4e134b3`（不含文本文件，附件手动上传），其源码包不含文本，下载请用 Release 附件或 `main`。当前最新为 `v1.1.0`（tag 指向含全部内容的提交）。
+**现状**：首个发布为 tag `汉化`（「汉化文件下载」，2026-11-28，附件 `end.txt` / `splashes.txt`）——该 tag 不符合语义化版本，**保留勿动**，且指向 `4e134b3`（不含文本文件，附件手动上传），其源码包不含文本，下载请用 Release 附件或 `main`。当前最新为 `v1.1.1`（tag 指向含全部内容的提交）。
 
 **步骤**：
 
@@ -65,7 +65,7 @@
 4. 构建：`python3 scripts/build_packs.py vX.Y.Z` → `dist/` 生成 23 个 zip（包内 description 带版本号）。游戏出新版本时，先按 [Wiki · Pack format](https://minecraft.wiki/w/Pack_format) 在脚本 `PACK_FORMATS` 与使用指南对照表各补一行再构建；
 5. 创建 Release：选 tag → 标题 `汉化 vX.Y.Z` → 说明从 CHANGELOG 复制 → 上传 `dist/` 全部 zip + 两个文本（共 25 个）→ 发布；
 6. 发布后核对：`releases/latest` 可下载、tag 与 CHANGELOG 版本一致、抽查 1 个 zip（根目录结构、`pack_format`、两个文本与源文件哈希一致）；
-7. 可选：GitHub Actions 自动校验 + 构建 + 建 Release（见待办）。
+7. GitHub Actions 已在 push / PR 时运行 `tools/check_texts.py` 校验 + 构建；打 `v*` tag 时自动构建并发布 Release（标题「汉化 vX.Y.Z」，附件为全部 zip + 两个文本）。
 
 **发布物约定**：每个 `pack_format` 区间一个 `end-splash-cn-<版本区间>.zip`（含 `pack.mcmeta` 与两个文本，当前 23 个）+ `end.txt` + `splashes.txt`，文本必须与 `main` 一致。
 
@@ -75,15 +75,13 @@
 
 | 优先级 | 事项 | 说明 |
 |---|---|---|
-| P1 | 确认 2 条重复标语是否保留 | 无特殊用意则删重复，并把各文档「568 条」改为「566 条」 |
-| P1 | 确认 `splashes.txt` 基线版本 | 568 条对应哪个原版版本未记录，确认后在 README / 本文件标注 |
-| P2 | 清理 20 行行尾 Tab，统一末尾换行策略 | 若改为「以单个换行结尾」，同步翻译规范、自检清单与校验脚本 |
+| P1 | 确认 `splashes.txt` 基线版本 | 566 条对应哪个原版版本未记录，确认后在 README / 本文件标注 |
 | P2 | 终末之诗全文校对 | 对照英文原版逐段复核，双人交叉校对 |
-| P2 | 自动化校验与 CI | 提供 `tools/check_texts.py`（BOM / CRLF / `§` / `PLAYERNAME` / 重复 / 行尾空白）并在 push / PR 运行 |
 | P2 | 游戏新版本时同步资源包 | 查 Wiki → 脚本与使用指南各补一行 → 重新构建补发 Release |
-| P3 | 网易版适配调研 / 英文 README / 发布自动化 / 仓库简介与 topics（需 admin 权限） | topics 建议：`minecraft`、`java-edition`、`localization`、`chinese-simplified`、`resource-pack`、`end-poem`、`splash-texts`、`minecraft-translation` |
+| P3 | 网易版适配调研 | 目录结构未知，未验证；有需求时再开 |
 
 > v1.1.0 已完成：文档体系重构、Issue / PR 模板、**修正 5 处 `pack_format` 数值错误**、**23 个全版本资源包与 `scripts/build_packs.py`**。
+> v1.1.1 已完成：清理 2 条重复标语（568→566）与 20 行行尾 Tab；新增 `tools/check_texts.py` 并接入 CI（push / PR 自动校验）；CI zip 数改由 `PACK_FORMATS` 推导；仓库简介与 topics 更新；Issue 模板死链修正。
 
 ## 账号与安全
 
@@ -123,4 +121,4 @@
 - [ ] 已确认 Token 未出现在仓库历史与文档中（如泄露已撤销）
 - [ ] 已认领「已知问题与待办」中的下一步
 
-**变更记录**：2026-11-28 创建；v1.1.0 补构建脚本、资源包与发布抽查步骤、修正 pack_format；2026-11-28 全文精简。
+**变更记录**：2026-11-28 创建；v1.1.0 补构建脚本、资源包与发布抽查步骤、修正 pack_format；2026-11-28 全文精简；v1.1.1 更新当前发布与仓库结构（README 三语、`tools/`），清理重复标语与行尾 Tab 待办，接入 CI 校验。

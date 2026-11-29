@@ -10,7 +10,8 @@
 
 | 版本 | 日期 | Tag / Release | 发布内容 |
 |---|---|---|---|
-| 1.0-日本語版 | 2026-11-29 | `v1.0-日本語版` | 使用ai翻译为日本語，现将两个文本文件打包为一个压缩包，暂时仅提供文本文件，资源包暂不发布|
+| 1.1.1 | 2026-11-29 | `v1.1.1` / 汉化 v1.1.1 | 23 个全版本资源包 zip（1.13 – 26.3）、`end.txt`、`splashes.txt`（清理重复与行尾空白后） |
+| 1.0-日本語版 | 2026-11-29 | [`日本語-1.0.0`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%97%A5%E6%9C%AC%E8%AA%9E-1.0.0) / splashes_and_end-日本語 | AI 翻译的日语文本文件压缩包（预发布，资源包暂不发布） |
 | 1.1.0 | 2026-11-28 | `v1.1.0` / 汉化 v1.1.0 | 23 个全版本资源包 zip（1.13 – 26.3）、`end.txt`、`splashes.txt` |
 | 1.0.0 | 2026-11-28 | [`汉化`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%B1%89%E5%8C%96) / 汉化文件下载 | `end.txt`、`splashes.txt` |
 
@@ -20,34 +21,47 @@
 
 ---
 
-## 1.0-日语翻译 - 2026-11-29
+## 1.1.1 - 2026-11-29
 
-首个日语翻译版本发布：文档体系重构完成，资源包暂不提供。
+清理与校验强化：文本达到「无重复、无行尾空白」，CI 接入可复用的自检脚本。
+
+### 变更
+
+- **清理 `splashes.txt` 重复标语**：删除第 564 行 `Minecraft!` 与第 265 行 `似曾相识！`（各保留首次出现），总条数 568 → 566；彩蛋行随之前移，「第553个闪烁标语!」改为「第552个闪烁标语!」（第 552 行），末行「恭喜你，看到了最后一条闪烁标语!」现位于第 566 行。
+- **清理 `splashes.txt` 行尾空白**：20 行行尾 Tab（原 335、465–467、477、493–506、568 行）全部去除，游戏内表现不变。
+- 各文档统计数字与行号引用同步更新（三语 README、使用指南、常见问题、翻译规范、交接文档）。
 
 ### 新增
 
-- **全日语翻译文件**：文本文件的大部分语言已翻译为日本语，已在[Releases](https://github.com/chalkyduke-dot/Minecraft-/releases)发布此版本，注：由于使用AI翻译，可能不准确。
+- **`tools/check_texts.py` 自检脚本**：仓库内置，提交前与 CI 共用；检查 BOM / CRLF / 行尾空白 / Tab / 不可见字符 / 行数构成 / `PLAYERNAME` / `§f§k§a§b` 完整 / 重复行 / 最长行 / 彩蛋位置。
+
+### 修复
+
+- CI 校验改用 `tools/check_texts.py`（原先校验逻辑内联在 workflow 里）；zip 数量预期改由脚本 `PACK_FORMATS` 推导，不再硬编码 23；非 tag 构建的版本号改由 `GITHUB_REF` 推导（原先写死 `1.1.0`）。
+- `docs/CHANGELOG.md` 日语版条目的 Releases 链接指向不存在的仓库 `chalkyduke-dot/Minecraft-`，修正为本仓库。
+- Issue 模板 `config.yml`「更新日志」链接指向 `main/CHANGELOG.md`（文件已移入 `docs/`），修正为 `main/docs/CHANGELOG.md`。
+- `.gitignore` 由 Java 模板替换为贴合本仓库的规则（`dist/`、Python、编辑器杂项）。
+- 仓库简介精简、补充 topics；日语预发布 Release 标记为 prerelease 以免抢占 `releases/latest`。
+
+---
+
+## 1.0-日语翻译 - 2026-11-29
+
+首个日语翻译版本（预发布）：文档体系重构完成，资源包暂不提供。
+
+### 新增
+
+- **全日语翻译文件**：文本文件的大部分语言已翻译为日本语，已在[Releases](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases)以 tag `日本語-1.0.0` 发布此版本，注：由于使用AI翻译，可能不准确。
 - **日语自述翻译文件**：添加了日本语的自述文件，可在自述文件最上方切换。
 
 ### 变更
 
-**文件变更**：自述文件修改，已匹配新版本，更改部分翻译文件内容，且日语翻译文件先以文本文件发布，暂不提供资源包。
-
----
-
-### 变更
-
 - **全文档扩容**：新增`README`的`en`和`ja`的翻译文件，`README`扩充至三个，此更新只对文本进行翻译，其他格式保持不变。
-- **Releases**：新增`Splashes_and_end-日本语`栏目，用于存放新更新的日语翻译文件。
-
----
-
-### 变更
-
-- **全文档精简**：七份文档整体瘦身（README、使用指南、常见问题、翻译规范、贡献指南、交接文档），合并重复段落与冗余表格，删除已无必要的过程性描述；链接、锚点、事实数字逐项复核不变。
-- **仓库结构整理**：两个汉化文本移入 `texts/`（`texts/end.txt`、`texts/splashes.txt`）；根目录的 `CHANGELOG.md`、`HANDOFF.md` 并入 `docs/`，根目录只保留 README、LICENSE 与两个文件夹（`texts/`、`docs/`、`scripts/`、`.github/`）。全部链接、构建脚本与校验脚本路径同步更新并复核。
+- **全文档精简**：六份文档整体瘦身（README、使用指南、常见问题、翻译规范、贡献指南、交接文档），合并重复段落与冗余表格，删除已无必要的过程性描述；链接、锚点、事实数字逐项复核不变。
+- **仓库结构整理**：两个汉化文本移入 `texts/`（`texts/end.txt`、`texts/splashes.txt`）；根目录的 `CHANGELOG.md`、`HANDOFF.md` 并入 `docs/`。
 - 明确维护者分工：ChalkyDuke（原作者 & 核心开发，负责翻译）、zzy89216-gif（核心开发，负责文档、资源包构建与发布流程）。
 - **README 徽章修正**：顶部四个徽章的链接由页内锚点（App 内可能跳不动）改为完整 URL——前两个指向仓库首页，License 指向 `LICENSE` 文件，Download 直达 Releases。
+- **Releases**：新增 `Splashes_and_end-日本语` 栏目（预发布），用于存放日语翻译文件。
 
 ---
 

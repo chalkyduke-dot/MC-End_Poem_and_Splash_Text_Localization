@@ -34,7 +34,7 @@ The long text that scrolls after you defeat the Ender Dragon is the **End Poem**
 | File | Contents |
 |---|---|
 | [`texts/end.txt`](texts/end.txt) | End Poem translation: 151 lines (76 lines of poem text), preserving speaker colors and visual glitch effects |
-| [`texts/splashes.txt`](texts/splashes.txt) | 568 localized splash texts, one per line, including localized jokes and easter eggs |
+| [`texts/splashes.txt`](texts/splashes.txt) | 566 localized splash texts, one per line, including localized jokes and easter eggs |
 
 A short excerpt:
 
@@ -96,7 +96,7 @@ Open `.minecraft/versions/<version>/<version>.jar` with an archive utility and o
 
 ### Step 3: Verify
 
-The localization is active when Chinese splash texts appear on the main menu. Line 553 is the easter egg "The 553rd splash text!", and the final line reads "Congratulations, you have seen the very last splash text!"
+The localization is active when Chinese splash texts appear on the main menu. Line 552 is the easter egg "The 552nd splash text!", and the final line reads "Congratulations, you have seen the very last splash text!"
 
 To view the localized End Poem, enter the End and defeat the Ender Dragon. For complete instructions and server-side distribution, see the [user guide](docs/使用指南.md).
 
