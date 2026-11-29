@@ -6,9 +6,11 @@ on:
       - main
     tags:
       - "v*"
+
   pull_request:
     branches:
       - main
+
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,6 +32,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Check build files
+        run: |
+          test -f scripts/build_packs.py
+          test -d texts
+          test -f texts/end.txt
+          test -f texts/splashes.txt
 
       - name: Validate text files
         run: |
@@ -46,31 +56,51 @@ jobs:
               content = raw.decode("utf-8")
 
               if raw.startswith(bytes.fromhex("efbbbf")):
-                  raise SystemExit(f"{filename}: UTF-8 BOM found")
+                  raise SystemExit(
+                      f"{filename}: UTF-8 BOM found"
+                  )
+
               if b"\r" in raw:
-                  raise SystemExit(f"{filename}: CR line ending found")
+                  raise SystemExit(
+                      f"{filename}: CR line ending found"
+                  )
+
               if len(content.splitlines()) != expected:
-                  raise SystemExit(f"{filename}: incorrect line count")
+                  raise SystemExit(
+                      f"{filename}: incorrect line count"
+                  )
 
               print(f"OK: {filename}")
 
-          end = Path("texts/end.txt").read_text(encoding="utf-8")
-          if "PLAYERNAME" not in end:
-              raise SystemExit("PLAYERNAME placeholder missing")
+          end = Path("texts/end.txt").read_text(
+              encoding="utf-8"
+          )
 
-          splashes = Path("texts/splashes.txt").read_text(
+          if "PLAYERNAME" not in end:
+              raise SystemExit(
+                  "PLAYERNAME placeholder missing"
+              )
+
+          splashes = Path(
+              "texts/splashes.txt"
+          ).read_text(
               encoding="utf-8"
           ).splitlines()
 
           if any(not line for line in splashes):
-              raise SystemExit("Empty splash line found")
+              raise SystemExit(
+                  "Empty splash line found"
+              )
 
           print("All checks passed.")
           PY
 
       - name: Build resource packs
         run: |
+          set -euo pipefail
+
           VERSION="1.1.0"
+
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
             VERSION="${GITHUB_REF_NAME#v}"
           fi
@@ -80,8 +110,28 @@ jobs:
           cp texts/end.txt dist/end.txt
           cp texts/splashes.txt dist/splashes.txt
 
-          test "$(find dist -maxdepth 1 -name '*.zip' | wc -l)" -eq 23
-          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 25
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+
+          test -d dist
+          test -f dist/end.txt
+          test -f dist/splashes.txt
+
+          ZIP_COUNT=$(find dist -maxdepth 1 -name '*.zip' -type f | wc -l)
+          FILE_COUNT=$(find dist -maxdepth 1 -type f | wc -l)
+
+          if [ "$ZIP_COUNT" -ne 23 ]; then
+            echo "Expected 23 ZIP files, found $ZIP_COUNT"
+            exit 1
+          fi
+
+          if [ "$FILE_COUNT" -ne 25 ]; then
+            echo "Expected 25 files, found $FILE_COUNT"
+            exit 1
+          fi
+
+          echo "Build output verified."
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -95,14 +145,32 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
+
     permissions:
       contents: write
+
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v4
         with:
           name: minecraft-localization-packs
           path: dist
+
+      - name: Verify release files
+        run: |
+          set -euo pipefail
+
+          test -f dist/end.txt
+          test -f dist/splashes.txt
+
+          ZIP_COUNT=$(find dist -maxdepth 1 -name '*.zip' -type f | wc -l)
+
+          if [ "$ZIP_COUNT" -ne 23 ]; then
+            echo "Expected 23 ZIP files, found $ZIP_COUNT"
+            exit 1
+          fi
+
+          echo "Release files verified."
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
