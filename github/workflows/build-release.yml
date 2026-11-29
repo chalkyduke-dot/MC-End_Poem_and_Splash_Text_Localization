@@ -1,0 +1,114 @@
+name: Build Resource Packs and Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate text files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          checks = {
+              "texts/end.txt": 151,
+              "texts/splashes.txt": 568,
+          }
+
+          for filename, expected in checks.items():
+              path = Path(filename)
+              raw = path.read_bytes()
+              content = raw.decode("utf-8")
+
+              if raw.startswith(bytes.fromhex("efbbbf")):
+                  raise SystemExit(f"{filename}: UTF-8 BOM found")
+              if b"\r" in raw:
+                  raise SystemExit(f"{filename}: CR line ending found")
+              if len(content.splitlines()) != expected:
+                  raise SystemExit(f"{filename}: incorrect line count")
+
+              print(f"OK: {filename}")
+
+          end = Path("texts/end.txt").read_text(encoding="utf-8")
+          if "PLAYERNAME" not in end:
+              raise SystemExit("PLAYERNAME placeholder missing")
+
+          splashes = Path("texts/splashes.txt").read_text(
+              encoding="utf-8"
+          ).splitlines()
+
+          if any(not line for line in splashes):
+              raise SystemExit("Empty splash line found")
+
+          print("All checks passed.")
+          PY
+
+      - name: Build resource packs
+        run: |
+          VERSION="1.1.0"
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+
+          python scripts/build_packs.py "$VERSION"
+
+          cp texts/end.txt dist/end.txt
+          cp texts/splashes.txt dist/splashes.txt
+
+          test "$(find dist -maxdepth 1 -name '*.zip' | wc -l)" -eq 23
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -eq 25
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: minecraft-localization-packs
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: minecraft-localization-packs
+          path: dist
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/end.txt
+            dist/splashes.txt
