@@ -9,7 +9,7 @@
 ## 版本对照
 
 | 版本 | 日期 | Tag / Release | 发布内容 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1.1.1 | 2026-11-29 | `v1.1.1` / 汉化 v1.1.1 | 23 个全版本资源包 zip（1.13 – 26.3）、`end.txt`、`splashes.txt`（清理重复与行尾空白后） |
 | 1.0-日本語版 | 2026-11-29 | [`日本語-1.0.0`](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/releases/tag/%E6%97%A5%E6%9C%AC%E8%AA%9E-1.0.0) / splashes_and_end-日本語 | AI 翻译的日语文本文件压缩包（预发布，资源包暂不发布） |
 | 1.1.0 | 2026-11-28 | `v1.1.0` / 汉化 v1.1.0 | 23 个全版本资源包 zip（1.13 – 26.3）、`end.txt`、`splashes.txt` |
@@ -125,7 +125,7 @@
 ## 历史提交（关键节点）
 
 | 提交 | 日期（+08:00） | 说明 |
-|---|---|---|
+| --- | --- | --- |
 | `839d9ce` | 2026-11-28 10:11 | Initial commit：添加 `LICENSE`、`README.md`、`.gitignore` |
 | `4e134b3` | 10:15 | 更新 README，修正项目名（终末之石 → 终末之诗）；同日创建 tag `汉化` 并发布首个 Release「汉化文件下载」（附件由本地文件手动上传，该提交本身尚未包含文本文件） |
 | `d4e2b5a` | 10:28 | Add files via upload：`end.txt` 与 `splashes.txt` 首次进入仓库 |

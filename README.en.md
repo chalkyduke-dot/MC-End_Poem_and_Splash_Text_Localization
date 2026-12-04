@@ -32,7 +32,7 @@
 The long text that scrolls after you defeat the Ender Dragon is the **End Poem**. The short yellow phrases that randomly appear beside the main menu are **splash texts**. The official Chinese language pack does not translate either of them, so this project provides a complete Simplified Chinese localization:
 
 | File | Contents |
-|---|---|
+| --- | --- |
 | [`texts/end.txt`](texts/end.txt) | End Poem translation: 151 lines (76 lines of poem text), preserving speaker colors and visual glitch effects |
 | [`texts/splashes.txt`](texts/splashes.txt) | 566 localized splash texts, one per line, including localized jokes and easter eggs |
 
@@ -51,7 +51,7 @@ A short excerpt:
 ## Documentation
 
 | Document | Contents |
-|---|---|
+| --- | --- |
 | [User Guide](docs/使用指南.md) | Ready-made resource packs, building your own pack, replacing files in the JAR, server distribution, and restoration |
 | [FAQ](docs/常见问题.md) | Localization not applying, garbled text, conflicts, version compatibility, downloads, and updates |
 | [Translation Guidelines](docs/翻译规范.md) | File formats, `§` formatting codes, terminology, and review checklist |
@@ -103,7 +103,7 @@ To view the localized End Poem, enter the End and defeat the Ender Dragon. For c
 ## Compatibility
 
 | Platform / Version | Support |
-|---|---|
+| --- | --- |
 | Java Edition 1.13–26.3 | ✅ Ready-made resource-pack ZIPs are available |
 | Later Java Edition versions | ✅ Use the resource-pack method and update `pack_format` according to the [Minecraft Wiki reference table](https://minecraft.wiki/w/Pack_format) |
 | Java Edition 1.7–1.12 | ⚠️ Replacing the text files in the JAR may work, but these versions have not been individually tested |
@@ -138,7 +138,7 @@ Contributions are especially welcome for **translation proofreading** and **new 
 ## Maintainers & Acknowledgements
 
 | Member | Role |
-|---|---|
+| --- | --- |
 | ChalkyDuke | Original author & core developer: translation of the End Poem and splash texts |
 | zzy89216-gif | Core developer: repository setup, documentation system, resource-pack builds, and release workflow |
 
@@ -154,7 +154,7 @@ This is an unofficial community localization project and is not affiliated with 
 
 ---
 
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+[![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 Documentation prepared with assistance from DeepSeek Harness.
 

@@ -32,7 +32,7 @@
 击败末影龙后滚动的长诗叫**终末之诗**，主菜单旁随机闪现的黄色短句叫**闪烁标语**——官方中文语言包不翻译它们，本项目提供完整简体中文版本：
 
 | 文件 | 内容 |
-|---|---|
+| --- | --- |
 | [`texts/end.txt`](texts/end.txt) | 终末之诗译本，151 行（76 行正文），保留说话人配色与故障特效 |
 | [`texts/splashes.txt`](texts/splashes.txt) | 闪烁标语 566 条，一行一条，含本地化玩梗与彩蛋 |
 
@@ -51,7 +51,7 @@
 ## 文档索引
 
 | 文档 | 内容 |
-|---|---|
+| --- | --- |
 | [使用指南](docs/使用指南.md) | 现成资源包 / 自己组包 / 替换 jar / 服务器下发 / 还原 |
 | [常见问题](docs/常见问题.md) | 不生效、乱码、冲突、版本兼容、下载与更新 |
 | [翻译规范](docs/翻译规范.md) | 文件格式、`§` 代码、术语表、自检清单 |
@@ -97,7 +97,7 @@
 ## 兼容性
 
 | 平台 / 版本 | 支持情况 |
-|---|---|
+| --- | --- |
 | Java 1.13 – 26.3 | ✅ 有对应现成资源包 zip |
 | 更新的 Java 版 | ✅ 资源包方式，按 [Wiki 对照表](https://minecraft.wiki/w/Pack_format) 改 `pack_format` 即可 |
 | Java 1.7 – 1.12 | ⚠️ 可尝试替换 jar 内文本，未逐一验证 |
@@ -129,7 +129,7 @@
 ## 维护者与致谢
 
 | 成员 | 职责 |
-|---|---|
+| --- | --- |
 | ChalkyDuke | 原作者 & 核心开发：终末之诗与闪烁标语的翻译 |
 | zzy89216-gif | 核心开发：仓库建设、文档体系、资源包构建与发布流程 |
 
@@ -145,7 +145,7 @@
 
 ---
 
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+[![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 文档由 DeepSeek Harness 协助整理。
 

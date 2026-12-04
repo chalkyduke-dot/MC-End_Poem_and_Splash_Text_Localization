@@ -60,7 +60,8 @@ jobs:
       - name: 行尾空白检查（.py）
         run: |
           set -euo pipefail
-          bad=$(grep -rlE '[ \t]+$' --include='*.py' . || true)
+          # [[:blank:]] = 空格或制表符（grep ERE 里 \t 不代表制表符，不能用）
+          bad=$(grep -rlE '[[:blank:]]+$' --include='*.py' . || true)
           if [ -n "$bad" ]; then
             echo "::error::以下 Python 文件存在行尾空白："
             printf '%s\n' "$bad"

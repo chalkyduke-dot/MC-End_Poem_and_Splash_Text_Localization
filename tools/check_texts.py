@@ -17,9 +17,6 @@
 """
 
 import pathlib
-import re
-import sys
-import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 END = ROOT / "texts" / "end.txt"
@@ -70,16 +67,16 @@ def common_checks(path: pathlib.Path, raw: bytes) -> str:
 
     lines = text.split("\n")
     # end.txt 的 72 行单空格分隔行是基线格式（整行恰为 " "），不视为行尾空白
-    bad_ws = [i + 1 for i, l in enumerate(lines)
-              if l != l.rstrip(" \t") and l.strip() != ""]
+    bad_ws = [i + 1 for i, ln in enumerate(lines)
+              if ln != ln.rstrip(" \t") and ln.strip() != ""]
     if bad_ws:
         fail(f"行尾空白（空格/Tab）：行 {bad_ws}")
-    if any("\t" in l for l in lines):
-        bad = [i + 1 for i, l in enumerate(lines) if "\t" in l]
+    if any("\t" in ln for ln in lines):
+        bad = [i + 1 for i, ln in enumerate(lines) if "\t" in ln]
         fail(f"行内含 Tab：行 {bad}")
     for ch, name in SUSPICIOUS.items():
         if ch in text:
-            bad = [i + 1 for i, l in enumerate(lines) if ch in l]
+            bad = [i + 1 for i, ln in enumerate(lines) if ch in ln]
             fail(f"含不可见字符 {name}（U+{ord(ch):04X}）：行 {bad}")
     return text
 
@@ -90,23 +87,23 @@ def check_end() -> None:
     lines = text.split("\n")
     if len(lines) != EXPECTED_END_LINES:
         fail(f"行数 {len(lines)}，基线 {EXPECTED_END_LINES}")
-    body = [i + 1 for i, l in enumerate(lines)
-            if l.startswith("§2") or l.startswith("§3")]
+    body = [i + 1 for i, ln in enumerate(lines)
+            if ln.startswith("§2") or ln.startswith("§3")]
     if len(body) != EXPECTED_END_BODY:
         fail(f"正文行（行首 §2/§3）{len(body)}，基线 {EXPECTED_END_BODY}")
-    space = [i + 1 for i, l in enumerate(lines) if l == " "]
+    space = [i + 1 for i, ln in enumerate(lines) if ln == " "]
     if len(space) != EXPECTED_END_SPACE:
         fail(f"单空格分隔行 {len(space)}，基线 {EXPECTED_END_SPACE}")
-    empty = [i + 1 for i, l in enumerate(lines) if l == ""]
+    empty = [i + 1 for i, ln in enumerate(lines) if ln == ""]
     if empty != EXPECTED_END_EMPTY:
         fail(f"完全空行在 {empty}，基线 {EXPECTED_END_EMPTY}")
     pn = text.count("PLAYERNAME")
     if pn != EXPECTED_PLAYERNAME:
         fail(f"PLAYERNAME 出现 {pn} 处，基线 {EXPECTED_PLAYERNAME}")
-    glych_lines = [i + 1 for i, l in enumerate(lines) if "§f§k§a§b" in l]
+    glych_lines = [i + 1 for i, ln in enumerate(lines) if "§f§k§a§b" in ln]
     if glych_lines != EXPECTED_GLYCH_LINES:
         fail(f"§f§k§a§b 故障四连所在行 {glych_lines}，基线 {EXPECTED_GLYCH_LINES}（整组复制，勿拆开调序）")
-    maxlen = max(len(l) for l in lines)
+    maxlen = max(len(ln) for ln in lines)
     if maxlen > EXPECTED_END_MAXLEN:
         fail(f"最长行 {maxlen} 字符，超过基线 {EXPECTED_END_MAXLEN}")
     print(f"  OK: {len(lines)} 行（{len(body)} 正文 / {len(space)} 分隔 / "
@@ -120,17 +117,17 @@ def check_splash() -> None:
     lines = text.split("\n")
     if len(lines) != EXPECTED_SPLASH_LINES:
         fail(f"行数 {len(lines)}，基线 {EXPECTED_SPLASH_LINES}")
-    blank = [i + 1 for i, l in enumerate(lines) if l.strip() == ""]
+    blank = [i + 1 for i, ln in enumerate(lines) if ln.strip() == ""]
     if blank:
         fail(f"空行：行 {blank}（splashes 一行一条，不能有空行）")
     seen, dups = set(), []
-    for l in lines:
-        if l in seen:
-            dups.append(l)
-        seen.add(l)
+    for ln in lines:
+        if ln in seen:
+            dups.append(ln)
+        seen.add(ln)
     if dups:
         fail(f"重复行：{dups!r}")
-    maxlen = max(len(l) for l in lines)
+    maxlen = max(len(ln) for ln in lines)
     if maxlen > EXPECTED_SPLASH_MAXLEN:
         fail(f"最长行 {maxlen} 字符，超过上限 {EXPECTED_SPLASH_MAXLEN}")
     if lines[EGG_LINE - 1] != EGG_TEXT:

@@ -32,7 +32,7 @@
 エンダードラゴンを倒した後に表示される長い詩が**エンドポエム**、メインメニューの横にランダムで表示される黄色い短文が**スプラッシュテキスト**です。公式日本語言語ファイルではこれらが翻訳されていないため、本プロジェクトでは完全な日本語版を提供します。
 
 | ファイル | 内容 |
-|---|---|
+| --- | --- |
 | [`texts/end.txt`](texts/end.txt) | エンドポエムの翻訳。全151行（本文76行）で、話者ごとの色分けとグリッチ効果を維持 |
 | [`texts/splashes.txt`](texts/splashes.txt) | スプラッシュテキスト566件。1行につき1件で、ローカライズされたネタやイースターエッグを含む |
 
@@ -51,7 +51,7 @@
 ## ドキュメント一覧
 
 | ドキュメント | 内容 |
-|---|---|
+| --- | --- |
 | [使用ガイド](docs/使用指南.md) | 既成リソースパック / 自分でパックを作成 / jarの置き換え / サーバーからの配布 / 元に戻す方法 |
 | [よくある質問](docs/常见问题.md) | 反映されない、文字化け、競合、バージョン互換性、ダウンロードと更新 |
 | [翻訳ガイドライン](docs/翻译规范.md) | ファイル形式、`§` コード、用語集、セルフチェックリスト |
@@ -97,7 +97,7 @@
 ## 互換性
 
 | プラットフォーム / バージョン | 対応状況 |
-|---|---|
+| --- | --- |
 | Java 1.13～26.3 | ✅ 対応する既成リソースパックzipあり |
 | それ以降のJava版 | ✅ リソースパック方式に対応。[Wikiの対応表](https://minecraft.wiki/w/Pack_format)に従って `pack_format` を変更してください |
 | Java 1.7～1.12 | ⚠️ jar内のテキストを置き換える方法を試せますが、各バージョンでの検証は未実施 |
@@ -129,7 +129,7 @@
 ## メンテナーと謝辞
 
 | メンバー | 役割 |
-|---|---|
+| --- | --- |
 | ChalkyDuke | 原作者 & コア開発：エンドポエムとスプラッシュテキストの翻訳 |
 | zzy89216-gif | コア開発：リポジトリ構築、ドキュメント体系、リソースパックの構築とリリース手順 |
 
@@ -145,7 +145,7 @@
 
 ---
 
-[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
+[![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 
 本ドキュメントの作成にはDeepSeek Harnessの支援を受けています。
 
