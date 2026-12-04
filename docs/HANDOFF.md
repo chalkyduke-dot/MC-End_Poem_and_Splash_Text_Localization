@@ -55,6 +55,8 @@
 
 ## 发布流程
 
+**编译全部用云端编译**：校验、构建、发布一律交给 GitHub Actions 云端流水线跑（见第 7 步），本地无需搭建任何构建环境；下述第 4 – 5 步仅作云端不可用时的手动兜底。
+
 **现状**：首个发布为 tag `汉化`（「汉化文件下载」，2026-11-28，附件 `end.txt` / `splashes.txt`）——该 tag 不符合语义化版本，**保留勿动**，且指向 `4e134b3`（不含文本文件，附件手动上传），其源码包不含文本，下载请用 Release 附件或 `main`。当前最新为 `v1.1.1`（tag 指向含全部内容的提交）。
 
 **步骤**：
@@ -65,7 +67,7 @@
 4. 构建：`python3 scripts/build_packs.py vX.Y.Z` → `dist/` 生成 23 个 zip（包内 description 带版本号）。游戏出新版本时，先按 [Wiki · Pack format](https://minecraft.wiki/w/Pack_format) 在脚本 `PACK_FORMATS` 与使用指南对照表各补一行再构建；
 5. 创建 Release：选 tag → 标题 `汉化 vX.Y.Z` → 说明从 CHANGELOG 复制 → 上传 `dist/` 全部 zip + 两个文本（共 25 个）→ 发布；
 6. 发布后核对：`releases/latest` 可下载、tag 与 CHANGELOG 版本一致、抽查 1 个 zip（根目录结构、`pack_format`、两个文本与源文件哈希一致）；
-7. GitHub Actions 已在 push / PR 时运行 `tools/check_texts.py` 校验 + 构建；打 `v*` tag 时自动构建并发布 Release（标题「汉化 vX.Y.Z」，附件为全部 zip + 两个文本）。
+7. GitHub Actions 已在 push / PR 时运行 `tools/check_texts.py` 校验 + 构建；打 `v*` tag 时自动构建并发布 Release（标题「汉化 vX.Y.Z」，附件为全部 zip + 两个文本）。另有 `code-review.yml`（代码审核：ruff + compileall + 代码卫生 + 基线自检）与 `docs-review.yml`（文档审核：markdownlint + 链接巡检，每周一全量跑一次）两条流水线。
 
 **发布物约定**：每个 `pack_format` 区间一个 `end-splash-cn-<版本区间>.zip`（含 `pack.mcmeta` 与两个文本，当前 23 个）+ `end.txt` + `splashes.txt`，文本必须与 `main` 一致。
 
