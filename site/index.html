@@ -16,29 +16,27 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml"/>
 <link rel="stylesheet" href="css/style.css"/>
 </head>
-<body>
+<body data-page="home">
 <div id="scrollbar" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="cursor-glow" aria-hidden="true"></div>
 
-<!-- 公告条 -->
+<div class="page-nav-wrap">
 <div class="notice" id="notice">
   <span class="notice-dot" aria-hidden="true"></span>
   <span class="notice-text">公告 12.9：Java 版 26.4 已发布，但未加入新闪烁标语，可直接使用 26.3 资源包，若提示版本不兼容，直接启用即可。</span>
   <button class="notice-close" id="notice-close" aria-label="关闭公告">×</button>
 </div>
-
-<!-- 导航 -->
 <header class="nav" id="nav">
-  <a class="nav-logo" href="#top" aria-label="返回顶部">
+  <a class="nav-logo" href="index.html" aria-label="返回首页">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="#0b0b12" stroke="#7c5cd6" stroke-width="1.4"/><rect x="7.5" y="8" width="4" height="1.8" fill="#c084fc"/><rect x="12.5" y="8" width="4" height="1.8" fill="#c084fc"/></svg>
     <span>终末之诗<span class="nav-logo-sub">汉化</span></span>
   </a>
   <nav class="nav-links" id="nav-links">
-    <a href="#poem">终末之诗</a>
-    <a href="#splashes">闪烁标语</a>
-    <a href="#download">下载</a>
-    <a href="#compat">兼容性</a>
+    <a href="index.html" data-nav="home">首页</a>
+    <a href="poem.html" data-nav="poem">终末之诗</a>
+    <a href="splashes.html" data-nav="splashes">闪烁标语</a>
+    <a href="download.html" data-nav="download">下载安装</a>
     <a class="nav-gh" href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
       GitHub
@@ -46,9 +44,9 @@
   </nav>
   <button class="nav-burger" id="nav-burger" aria-label="菜单"><span></span><span></span><span></span></button>
 </header>
+</div>
 
-<main id="top">
-  <!-- ============ HERO ============ -->
+<main>
   <section class="hero">
     <div class="hero-inner">
       <p class="hero-kicker">Minecraft Java Edition · 非官方社区汉化</p>
@@ -60,11 +58,11 @@
       <p class="hero-quote" id="hero-quote">「 我看到你所指的那个玩家了。……你就是那个玩家。醒来吧。 」</p>
       <p class="hero-desc">击败末影龙后滚动的长诗、主菜单旁随机闪现的黄色短句——官方中文语言包不翻译它们。本项目提供完整简体中文版本：<b>151 行终末之诗</b> + <b>566 条闪烁标语</b>，纯文本资源，替换两个文件即可生效，<b>不需要模组</b>。</p>
       <div class="hero-cta">
-        <a class="btn btn-purple" href="#download">
+        <a class="btn btn-purple" href="download.html">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1a.75.75 0 0 1 .75.75v6.69l2.22-2.22a.75.75 0 1 1 1.06 1.06l-3.5 3.5a.75.75 0 0 1-1.06 0l-3.5-3.5a.75.75 0 1 1 1.06-1.06l2.22 2.22V1.75A.75.75 0 0 1 8 1Zm-5 9.5a.75.75 0 0 1 1.5 0v1.5c0 1.1.9 2 2 2h5c1.1 0 2-.9 2-2v-1.5a.75.75 0 0 1 1.5 0v1.5A3.5 3.5 0 0 1 11.5 17h-7A3.5 3.5 0 0 1 1 14v-1.5a.75.75 0 0 1 .75-.75Z"/></svg>
           下载资源包
         </a>
-        <a class="btn btn-ghost" href="#poem">读完整首诗 ↓</a>
+        <a class="btn btn-ghost" href="poem.html">读完整首诗 →</a>
       </div>
       <div class="hero-badges">
         <span class="badge"><i class="dot dot-green"></i>AGPL-3.0</span>
@@ -73,7 +71,6 @@
       </div>
     </div>
     <div class="hero-scroll" aria-hidden="true"><span class="mouse"><span class="wheel"></span></span>往下滚动</div>
-    <!-- 末影人 -->
     <div class="enderman" id="enderman" role="img" aria-label="末影人" title="点我">
       <svg viewBox="0 0 100 260">
         <defs>
@@ -99,111 +96,76 @@
     <div id="whisper-layer" aria-hidden="true"></div>
   </section>
 
-  <!-- ============ 标语滚动墙 ============ -->
-  <section class="splash-wall" id="splashes" aria-label="闪烁标语墙">
+  <!-- 引导卡：分页入口 -->
+  <section class="guide-section">
+    <div class="guide-inner">
+      <h2 class="section-title">从这里开始 <span class="section-title-en">START HERE</span></h2>
+      <p class="section-sub">内容分成了几页，按你的目的挑一个。</p>
+      <div class="guide-cards">
+        <a class="guide-card" href="poem.html">
+          <span class="guide-ico">§3</span>
+          <h3>终末之诗</h3>
+          <p>76 行正文全文，两种声音双色呈现，可填自己的玩家名。</p>
+          <span class="guide-go">阅读 →</span>
+        </a>
+        <a class="guide-card" href="splashes.html">
+          <span class="guide-ico">566</span>
+          <h3>闪烁标语</h3>
+          <p>566 条简体中文标语全收录，含本地化玩梗与彩蛋。</p>
+          <span class="guide-go">浏览 →</span>
+        </a>
+        <a class="guide-card" href="download.html">
+          <span class="guide-ico">1.13+</span>
+          <h3>下载安装</h3>
+          <p>23 个版本的现成资源包，三步装好，附兼容性对照。</p>
+          <span class="guide-go">获取 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 节选：标语滚动条 -->
+  <section class="splash-wall splash-preview" aria-label="闪烁标语预览">
     <div class="splash-wall-head">
-      <h2 class="section-title">闪烁标语 <span class="section-title-en">SPLASHES</span></h2>
-      <p class="section-sub">566 条简体中文闪烁标语，一行一条。官方语言包里没有的，这里都有。</p>
+      <h2 class="section-title">标语预览 <span class="section-title-en">SPLASHES</span></h2>
+      <p class="section-sub">主菜单旁随机闪现的黄色短句，这里是一小段。<a href="splashes.html">看全部 566 条 →</a></p>
     </div>
     <div class="splash-track-wrap" id="splash-track-wrap"></div>
   </section>
 
-  <!-- ============ 终末之诗 ============ -->
-  <section class="poem-section" id="poem">
-    <div class="poem-inner">
-      <h2 class="section-title">终末之诗 <span class="section-title-en">THE END POEM</span></h2>
-      <p class="section-sub">击败末影龙后，屏幕中会缓缓滚动这首 151 行的长诗。它谈论你、谈论梦境、谈论宇宙。以下为本项目译本，滚动时逐行浮现。</p>
-
-      <div class="poem-controls">
-        <label class="poem-name-label" for="player-name">诗中的玩家名
-          <input id="player-name" type="text" maxlength="16" placeholder="你的玩家名" autocomplete="off"/>
-        </label>
-        <span class="poem-meta">76 行正文 · 两种声音（<b class="c-speaker3">翠绿</b> / <b class="c-speaker2">墨绿</b>）· 乱码段会自己跳动</span>
-      </div>
-
+  <!-- 节选：诗的第一段 -->
+  <section class="excerpt-section">
+    <div class="excerpt-inner">
+      <h2 class="section-title">诗的开头 <span class="section-title-en">THE END POEM</span></h2>
+      <p class="section-sub">击败末影龙后屏幕中缓缓滚动的长诗，它谈论你、谈论梦境、谈论宇宙。</p>
       <div class="poem-frame">
         <div class="poem-screen">
-          <div class="poem-lines" id="poem-lines"></div>
+          <div class="poem-lines" id="poem-excerpt"></div>
         </div>
       </div>
-      <p class="poem-foot">原文由 Mojang Studios 创作，译本采用 AGPL-3.0 发布。<code>PLAYERNAME</code> 在游戏中会自动替换为你的玩家名。</p>
+      <p class="excerpt-more"><a class="btn btn-ghost" href="poem.html">读完整首 76 行 →</a></p>
     </div>
   </section>
 
-  <!-- ============ 下载 ============ -->
-  <section class="download-section" id="download">
-    <div class="dl-inner">
-      <h2 class="section-title">下载 <span class="section-title-en">DOWNLOAD</span></h2>
-      <p class="section-sub">现成资源包 zip，覆盖 Java 1.13 – 26.3。按你的游戏版本取一个即可。</p>
-
-      <div class="dl-card">
-        <div class="dl-card-head">
-          <div>
-            <div class="dl-version">最新 release <b>v1.1.1</b></div>
-            <div class="dl-version-sub">23 个资源包 + 两个原始文本</div>
-          </div>
-          <a class="btn btn-purple btn-sm" href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/releases/latest" target="_blank" rel="noopener">打开 Releases 页面</a>
-        </div>
-        <div class="dl-groups" id="dl-groups"></div>
-        <div class="dl-raw">
-          <span>不用 zip？直接拿原始文本：</span>
-          <a href="https://raw.githubusercontent.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/main/texts/end.txt" target="_blank" rel="noopener">end.txt</a>
-          <a href="https://raw.githubusercontent.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/main/texts/splashes.txt" target="_blank" rel="noopener">splashes.txt</a>
-        </div>
-      </div>
-
-      <h3 class="dl-steps-title">三步装好</h3>
-      <div class="dl-steps">
-        <div class="dl-step">
-          <div class="dl-step-num">1</div>
-          <div><b>下载 zip</b><p>按你的游戏版本选一个资源包。</p></div>
-        </div>
-        <div class="dl-step">
-          <div class="dl-step-num">2</div>
-          <div><b>放进资源包目录</b><p>把 zip 复制到 <code>.minecraft/resourcepacks/</code>，不用解压。</p></div>
-        </div>
-        <div class="dl-step">
-          <div class="dl-step-num">3</div>
-          <div><b>启用</b><p>游戏里「选项 → 资源包」，移到右侧「已选中」。主菜单出现中文标语即生效。</p></div>
-        </div>
-      </div>
-      <p class="dl-more">不会操作？看仓库里的 <a href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/blob/main/docs/使用指南.md" target="_blank" rel="noopener">使用指南</a>（含自己组包 / 替换 jar / 服务器下发 / 还原），遇到问题查 <a href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/blob/main/docs/常见问题.md" target="_blank" rel="noopener">常见问题</a>。</p>
-    </div>
-  </section>
-
-  <!-- ============ 兼容性 ============ -->
-  <section class="compat-section" id="compat">
-    <div class="compat-inner">
-      <h2 class="section-title">兼容性 <span class="section-title-en">COMPATIBILITY</span></h2>
-      <div class="compat-table">
-        <div class="compat-row"><span class="compat-k">Java 1.13 – 26.3</span><span class="compat-v"><i class="ok">✅</i> 有对应现成资源包 zip</span></div>
-        <div class="compat-row"><span class="compat-k">更新的 Java 版</span><span class="compat-v"><i class="ok">✅</i> 资源包方式，按 <a href="https://minecraft.wiki/w/Pack_format" target="_blank" rel="noopener">Wiki 对照表</a>改 <code>pack_format</code> 即可</span></div>
-        <div class="compat-row"><span class="compat-k">Java 1.7 – 1.12</span><span class="compat-v"><i class="warn">⚠️</i> 可尝试替换 jar 内文本，未逐一验证</span></div>
-        <div class="compat-row"><span class="compat-k">多人游戏</span><span class="compat-v"><i class="ok">✅</i> 客户端生效，各装各的；服主可用服务器资源包下发</span></div>
-        <div class="compat-row"><span class="compat-k">模组 / 光影 / 其他资源包</span><span class="compat-v"><i class="ok">✅</i> 纯文本，无冲突</span></div>
-        <div class="compat-row"><span class="compat-k">基岩版 / 网易中国版</span><span class="compat-v"><i class="no">❌</i> 格式不同，暂不支持</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 参与 ============ -->
-  <section class="join-section" id="join">
-    <div class="join-inner">
-      <h2 class="section-title">参与 <span class="section-title-en">CONTRIBUTE</span></h2>
-      <p class="join-text">尤其欢迎<b>译文校对</b>与<b>新标语</b>。发现问题提 <a href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/issues/new/choose" target="_blank" rel="noopener">Issue</a>（附游戏版本与截图），也可以直接提 PR（先读 <a href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/blob/main/docs/贡献指南.md" target="_blank" rel="noopener">贡献指南</a> 与 <a href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/blob/main/docs/翻译规范.md" target="_blank" rel="noopener">翻译规范</a>）。</p>
-      <div class="join-channels">
-        <a class="join-ch" href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization" target="_blank" rel="noopener">GitHub 仓库</a>
-        <span class="join-ch">QQ 群 1067323965</span>
-        <span class="join-ch">QQ 366417957</span>
-        <a class="join-ch" href="mailto:chalkyduke@outlook.com">chalkyduke@outlook.com</a>
+  <!-- 特性 -->
+  <section class="feature-section">
+    <div class="feature-inner">
+      <h2 class="section-title">为什么用它 <span class="section-title-en">WHY</span></h2>
+      <div class="feature-grid">
+        <div class="feature-item"><b>纯文本，零冲突</b><p>只替换 <code>end.txt</code> 与 <code>splashes.txt</code>，不依赖 Forge / Fabric，不影响光影、优化模组或其他资源包。</p></div>
+        <div class="feature-item"><b>随时开关</b><p>资源包方式，在游戏里随时启用或关闭，不满意一秒还原。</p></div>
+        <div class="feature-item"><b>保留原版特效</b><p>说话人配色与故障乱码（<code>§k</code>）效果完整保留，和原版体验一致。</p></div>
+        <div class="feature-item"><b>玩家名替换</b><p>诗中的 <code>PLAYERNAME</code> 由游戏自动替换成你的玩家名。</p></div>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <p class="footer-line"><b>终末之诗及闪烁标语汉化</b> · AGPL-3.0 · 非官方社区项目，与 Mojang Studios、Microsoft 无关。Minecraft 是 Mojang Studios 的商标。</p>
-  <p class="footer-line footer-dim">终末之诗原文由 Mojang Studios 创作。文档由 DeepSeek Harness 协助整理。</p>
+  <div class="footer-inner">
+    <p class="footer-line"><b>终末之诗及闪烁标语汉化</b> · AGPL-3.0 · 非官方社区项目，与 Mojang Studios、Microsoft 无关。Minecraft 是 Mojang Studios 的商标。</p>
+    <p class="footer-line footer-dim">终末之诗原文由 Mojang Studios 创作。文档由 DeepSeek Harness 协助整理。</p>
+  </div>
 </footer>
 
 <script src="js/data.js"></script>

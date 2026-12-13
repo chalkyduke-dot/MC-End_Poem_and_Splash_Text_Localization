@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>闪烁标语 — 566 条简体中文 | 终末之诗及闪烁标语汉化</title>
+<meta name="description" content="主菜单旁随机闪现的黄色短句，566 条简体中文闪烁标语全收录，含本地化玩梗与彩蛋。"/>
+<meta name="keywords" content="终末之诗,闪烁标语,汉化,Minecraft,MC,资源包,End Poem,Splashes,简体中文"/>
+<meta property="og:title" content="闪烁标语 — 566 条简体中文 | 终末之诗及闪烁标语汉化"/>
+<meta property="og:description" content="主菜单旁随机闪现的黄色短句，566 条简体中文闪烁标语全收录，含本地化玩梗与彩蛋。"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/assets/og-image.png"/>
+<meta name="theme-color" content="#0a0714"/>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+<link rel="canonical" href="https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/splashes.html"/>
+<link rel="sitemap" type="application/xml" href="sitemap.xml"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body data-page="splashes">
+<div id="scrollbar" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="cursor-glow" aria-hidden="true"></div>
+<div class="page-nav-wrap">
+<div class="notice" id="notice">
+  <span class="notice-dot" aria-hidden="true"></span>
+  <span class="notice-text">公告 12.9：Java 版 26.4 已发布，但未加入新闪烁标语，可直接使用 26.3 资源包，若提示版本不兼容，直接启用即可。</span>
+  <button class="notice-close" id="notice-close" aria-label="关闭公告">×</button>
+</div>
+<header class="nav" id="nav">
+  <a class="nav-logo" href="index.html" aria-label="返回首页">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" fill="#0b0b12" stroke="#7c5cd6" stroke-width="1.4"/><rect x="7.5" y="8" width="4" height="1.8" fill="#c084fc"/><rect x="12.5" y="8" width="4" height="1.8" fill="#c084fc"/></svg>
+    <span>终末之诗<span class="nav-logo-sub">汉化</span></span>
+  </a>
+  <nav class="nav-links" id="nav-links">
+    <a href="index.html" data-nav="home">首页</a>
+    <a href="poem.html" data-nav="poem">终末之诗</a>
+    <a href="splashes.html" data-nav="splashes">闪烁标语</a>
+    <a href="download.html" data-nav="download">下载安装</a>
+    <a class="nav-gh" href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      GitHub
+    </a>
+  </nav>
+  <button class="nav-burger" id="nav-burger" aria-label="菜单"><span></span><span></span><span></span></button>
+</header>
+</div>
+<main>
+  <section class="page-head">
+    <div class="page-head-inner">
+      <p class="page-kicker">SPLASHES</p>
+      <h1 class="page-title">闪烁标语</h1>
+      <p class="page-sub">主菜单旁随机闪现的黄色短句，共 566 条。官方语言包里没有的，这里都有——含本地化玩梗与彩蛋。</p>
+    </div>
+  </section>
+
+  <section class="splash-wall">
+    <div class="splash-track-wrap" id="splash-track-wrap"></div>
+  </section>
+
+  <section class="splash-grid-section">
+    <div class="splash-grid-inner">
+      <div class="splash-toolbar">
+        <h2 class="section-title">全部 566 条 <span class="section-title-en">ALL</span></h2>
+        <input id="splash-filter" class="splash-filter" type="search" placeholder="搜索标语…" autocomplete="off" aria-label="搜索标语"/>
+      </div>
+      <p class="splash-count" id="splash-count">共 566 条</p>
+      <ol class="splash-grid" id="splash-grid"></ol>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-line"><b>终末之诗及闪烁标语汉化</b> · AGPL-3.0 · 非官方社区项目，与 Mojang Studios、Microsoft 无关。Minecraft 是 Mojang Studios 的商标。</p>
+    <p class="footer-line footer-dim">终末之诗原文由 Mojang Studios 创作。文档由 DeepSeek Harness 协助整理。</p>
+    <p class="footer-line footer-dim"><a href="index.html">首页</a> · <a href="poem.html">终末之诗</a> · <a href="splashes.html">闪烁标语</a> · <a href="download.html">下载安装</a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

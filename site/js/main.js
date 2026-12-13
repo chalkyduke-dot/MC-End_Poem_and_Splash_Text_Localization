@@ -103,8 +103,15 @@ function mcRender(text) {
     const p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight);
     bar.style.width = (p * 100).toFixed(2) + '%';
     nav.classList.toggle('scrolled', h.scrollTop > 40);
+    // 滚过公告条高度后隐藏它，避免遮挡顶部内容
+    document.body.classList.toggle('scrolled', h.scrollTop > 120);
   };
   addEventListener('scroll', on, { passive: true }); on();
+  // 当前页导航高亮
+  const page = document.body.dataset.page;
+  $$('#nav-links a[data-nav]').forEach(a => {
+    if (a.dataset.nav === page) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
+  });
   const burger = $('#nav-burger'), links = $('#nav-links');
   burger?.addEventListener('click', () => {
     burger.classList.toggle('open'); links.classList.toggle('open');
@@ -139,7 +146,8 @@ function mcRender(text) {
     // 无缝循环：内容复制一份
     return `<div class="splash-track${rev ? ' rev' : ''}" style="--dur:${Math.max(36, items.length * 1.5)}s">${cells}${cells}</div>`;
   };
-  const rows = 5, per = Math.ceil(S.length / rows);
+  const rows = document.body.dataset.page === 'home' ? 3 : 5;
+  const per = Math.ceil(S.length / rows);
   let html = '';
   for (let r = 0; r < rows; r++) {
     html += row(S.slice(r * per, (r + 1) * per), r, r % 2 === 1);
@@ -147,18 +155,16 @@ function mcRender(text) {
   wrap.innerHTML = html;
 })();
 
-/* ---------- 终末之诗 ---------- */
+/* ---------- 终末之诗（整页 / 首页节选） ---------- */
 (() => {
-  const box = $('#poem-lines'); if (!box) return;
+  const box = $('#poem-lines') || $('#poem-excerpt');
+  if (!box) return;
+  const isExcerpt = !$('#poem-lines');
   const nameInput = $('#player-name');
-  const saveName = localStorage.getItem('mc-name') || '';
-  if (saveName) nameInput.value = saveName;
-
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15, rootMargin: '0px 0px -8%' });
-  const observeLines = () => $$('.poem-line', box)
-    .forEach(l => { if (!l.classList.contains('in')) io.observe(l); });
+  if (nameInput) {
+    const saveName = localStorage.getItem('mc-name') || '';
+    if (saveName) nameInput.value = saveName;
+  }
 
   // 一行诗按 MC § 码解析（与游戏行为一致）：
   //  §k 切换乱码（持续到 §k/§r），颜色码即时生效且不影响乱码状态，
@@ -200,9 +206,18 @@ function mcRender(text) {
     return `<p class="poem-line sp${sp}">${parts.join('')}</p>`;
   };
 
+  // 首页只展示开头 10 行正文
+  const lines = isExcerpt ? D.poem.slice(0, 10) : D.poem;
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .15, rootMargin: '0px 0px -8%' });
+  const observeLines = () => $$('.poem-line', box)
+    .forEach(l => { if (!l.classList.contains('in')) io.observe(l); });
+
   const build = () => {
-    const name = nameInput.value.trim();
-    box.innerHTML = D.poem.map(([sp, text]) => renderLine(sp, text, name)).join('');
+    const name = nameInput ? nameInput.value.trim() : '';
+    box.innerHTML = lines.map(([sp, text]) => renderLine(sp, text, name)).join('');
     observeLines();
   };
   nameInput?.addEventListener('input', () => {
@@ -210,6 +225,34 @@ function mcRender(text) {
     build();
   });
   build();
+})();
+
+/* ---------- 闪烁标语完整列表（标语页） ---------- */
+(() => {
+  const ol = $('#splash-grid'); if (!ol) return;
+  const S = D.splashes;
+  const filter = $('#splash-filter');
+  const countEl = $('#splash-count');
+  const html = S.map((s, i) => {
+    const n = i + 1;
+    let cls = '', body;
+    if (s.includes('§')) { cls = ' rainbow'; body = mcRender(s); }
+    else if (n === 552 || n === S.length) { cls = ' hl'; body = esc(s); }
+    else body = esc(s);
+    return `<li class="splash-cell${cls}" data-text="${esc(s)}"><span class="n">${n}</span>${body}</li>`;
+  }).join('');
+  ol.innerHTML = html;
+  const cells = $$('.splash-cell', ol);
+  filter?.addEventListener('input', () => {
+    const q = filter.value.trim().toLowerCase();
+    let shown = 0;
+    cells.forEach(c => {
+      const hit = !q || c.dataset.text.toLowerCase().includes(q);
+      c.classList.toggle('hide', !hit);
+      if (hit) shown++;
+    });
+    if (countEl) countEl.textContent = q ? `匹配 ${shown} 条` : `共 ${S.length} 条`;
+  });
 })();
 
 /* ---------- 末影人 ---------- */
@@ -265,8 +308,8 @@ function mcRender(text) {
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { threshold: .1 });
-  // 给 section 标题和卡片加 reveal
-  $$('.section-title, .section-sub, .dl-card, .dl-step, .compat-table, .dl-steps-title, .dl-more, .join-channels, .poem-controls')
+  // 给 section 标题、卡片与引导卡加 reveal
+  $$('.section-title, .section-sub, .dl-card, .dl-step, .compat-table, .dl-steps-title, .dl-more, .join-channels, .poem-controls, .guide-card, .feature-item, .page-head-inner')
     .forEach(el => { el.classList.add('reveal'); io.observe(el); });
 })();
 
