@@ -130,6 +130,7 @@
 - 仓库所有者 `chalkyduke-dot`；接手时在 Collaborators 确认权限并收回不需要的。推送用的协作者账号只有 push 没有 admin，仓库简介 / topics 需所有者操作。
 - 建议所有维护者开 2FA，不共用账号；Release / tag 权限只授可信维护者。
 - **Token 安全**：仓库与文档不保存任何 Token；Token 曾在聊天 / 日志 / 截图出现过的立即撤销重发；`git remote -v` 确认远端地址不含 Token。
+- **Cloudflare 凭据**（镜像站用）：只保存在仓库 Secrets 的 `CLOUDFLARE_API_TOKEN` 与 `CLOUDFLARE_ACCOUNT_ID`，不进代码与文档。Token 权限只需 `Cloudflare Pages: Edit`；曾外泄立即到 Cloudflare Dashboard 撤销重发并更新 Secret。Cloudflare 账号属 `Chalkyduke2@gmail.com`（Account ID `6bcc3a79…`），接手时由所有者转移。
 - 文本不得加入个人信息、政治敏感内容或他人版权文本。仓库本身即备份，Release 附件与 tag 不要随意删除。
 
 ## 排障速查
@@ -144,6 +145,8 @@
 | 多人服务器只有自己看到 | 每人各自安装，或服主下发服务器资源包 |
 | `§` 代码直接显示 | 核对路径与编码，确认没把 `§` 转义成 `&` |
 | 终末之诗不显示中文 | 存档是否击败过末影龙；是否替换成功 |
+| 官网镜像站打不开或内容旧 | 看 Website 工作流的 `mirror` 任务是否成功；未配置 Cloudflare Secrets 时该任务会跳过，只更新主站 |
+| 镜像站子页面被重定向到 `/poem` | Cloudflare Pages 默认行为，页面内容不变，属正常现象 |
 
 玩家向完整 FAQ 见[常见问题](常见问题.md)，安装步骤见[使用指南](使用指南.md)。
 
