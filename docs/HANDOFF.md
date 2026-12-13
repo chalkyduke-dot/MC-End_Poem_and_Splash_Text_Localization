@@ -1,7 +1,7 @@
 # 交接文档
 
 > 面向接手本项目的维护者：读完本文可独立完成文本维护、校对、发布与排查。
-> 最后更新：2026-11-29 ｜ 对应版本：1.1.1（tag `v1.1.1`）
+> 最后更新：2026-12-13 ｜ 对应版本：1.1.1（tag `v1.1.1`）
 
 ## 目录
 
@@ -10,6 +10,7 @@
 - [文本规格（硬性底线）](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#文本规格硬性底线)
 - [维护流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#维护流程)
 - [发布流程](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#发布流程)
+- [官网（GitHub Pages）](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#官网github-pages)
 - [已知问题与待办](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#已知问题与待办)
 - [账号与安全](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#账号与安全)
 - [排障速查](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#排障速查)
@@ -24,11 +25,12 @@
 | 项目 | 终末之诗及闪烁标语汉化（Minecraft **Java 版**，`end.txt` + `splashes.txt` 的简体中文版） |
 | 仓库 | <https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization>，分支 `main`，许可证 **AGPL-3.0**（以 `LICENSE` 为准） |
 | 当前发布 | tag `v1.1.1` / Release「汉化 v1.1.1」：23 个全版本资源包 zip（1.13 – 26.3）+ `end.txt`、`splashes.txt` |
+| 官网 | <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>（GitHub Pages，源码在 `site/`，详见[官网](#官网github-pages)） |
 | 维护者 | ChalkyDuke（原作者 & 核心开发：翻译）、zzy89216-gif（核心开发：文档、构建与发布） |
 | 反馈渠道 | Issues、QQ 群 1067323965、QQ 366417957、chalkyduke@outlook.com |
 | 工具 | `git`、支持 UTF-8 无 BOM / LF 的编辑器、`python3`（构建脚本与校验只用标准库）、Java 客户端（实测） |
 
-仓库结构：根目录只有 `README.md`（主页）、`README.en.md` / `README.ja.md`（英文 / 日语版）、`LICENSE`、`.gitignore`；`texts/` 两个汉化文本；`docs/` 六份文档（使用指南、常见问题、翻译规范、贡献指南、更新日志、本文件）；`.github/` Issue 与 PR 模板；`scripts/build_packs.py` 资源包构建脚本、`tools/check_texts.py` 文本校验脚本（CI 共用，勿引入编译/依赖等构建系统）。
+仓库结构：根目录只有 `README.md`（主页）、`README.en.md` / `README.ja.md`（英文 / 日语版）、`LICENSE`、`.gitignore`；`texts/` 两个汉化文本；`docs/` 六份文档（使用指南、常见问题、翻译规范、贡献指南、更新日志、本文件）；`site/` 官网静态站；`.github/` Issue 与 PR 模板；`scripts/build_packs.py` 资源包构建脚本、`scripts/build_pages.py` 官网子页面生成脚本、`tools/check_texts.py` 文本校验脚本（CI 共用，勿引入编译/依赖等构建系统）。
 
 ## 项目边界
 
@@ -71,6 +73,40 @@
 
 **发布物约定**：每个 `pack_format` 区间一个 `end-splash-cn-<版本区间>.zip`（含 `pack.mcmeta` 与两个文本，当前 23 个）+ `end.txt` + `splashes.txt`，文本必须与 `main` 一致。
 
+> **每次发布必须同步官网**：Release 的版本号、资源包数量、文本统计数字（诗行数 / 标语条数）一变，`site/` 里对应的地方必须一起改并推送，否则官网展示的仍是旧数据（下载链接会 404）。清单见[官网 · 每次更新必做的同步](#每次更新必做的同步)。
+
+## 官网（GitHub Pages）
+
+| 项目 | 内容 |
+| --- | --- |
+| 地址 | <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> |
+| 源码 | `site/`（纯静态：`index.html`、`poem.html`、`splashes.html`、`download.html` + `css/` + `js/` + `assets/`） |
+| 部署 | `.github/workflows/website.yml`，push 到 `main` 且改动命中 `site/**` 或该 workflow 时，自动发布到 GitHub Pages |
+| 页面结构 | 首页（Hero + 分页引导 + 标语预览 + 诗节选 + 特性）/ 终末之诗全文 / 闪烁标语全列表（含搜索）/ 下载安装（含兼容性、参与渠道） |
+| 生成脚本 | `scripts/build_pages.py`：把三个子页面（诗 / 标语 / 下载）从母版生成，页头页脚共用一套模板。**改子页面结构要改脚本再跑，不要手改生成出的 HTML** |
+
+**本地预览**：`cd site && python3 -m http.server 8000`，浏览器打开 <http://127.0.0.1:8000/>。站点无构建步骤，改完刷新即可。
+
+**技术约定**（改动官网时遵守）：
+
+- 数据来源：`site/js/data.js` 由 `texts/end.txt` 与 `texts/splashes.txt` 生成（诗句与全部 566 条标语内嵌），**文本改动后需重新生成**，否则官网内容与资源包不一致。
+- 版本号在所有下载入口写死：`site/js/main.js` 的下载清单 `base` 常量（`releases/download/v1.1.1/`）与 `site/download.html` 的「最新 release」文案，发新版必须同步。
+- 页面靠 `body[data-page]` 区分，导航高亮、标语行数、诗节选长度都据此判断。
+- 入场动画有兜底（默认可见 + 几何位置补判），**不要再用 `opacity:0` 隐藏正文**，避免手机上出现空白。
+- 改完务必在 390px（手机）与 1280px（桌面）两个宽度下各看一眼：无横向滚动、无空白区块、`.poem-line` 与 `.reveal` 全部可见。
+
+### 每次更新必做的同步
+
+文本或发布有任何更新时，逐项打勾后再推送：
+
+- [ ] `site/js/data.js` 重新生成（诗句 / 标语有改动时必做）
+- [ ] 统计数字：首页 Hero 的「151 行 / 566 条」、标语页标题的「566 条」、`splashes.html` 的「共 566 条」
+- [ ] 版本号：`site/js/main.js` 下载 `base` 里的 `vX.Y.Z`、`download.html` 的「最新 release vX.Y.Z」
+- [ ] 下载清单：`scripts/build_packs.py` 的 `PACK_FORMATS` 新增区间后，同步 `main.js` 的 `packs` 数组与 `download.html` 的数量文案
+- [ ] 公告：`#notice` 的内容（游戏新版本、暂不更新说明等）随公告变化
+- [ ] 兼容性表：`download.html` 的版本区间随支持范围更新
+- [ ] 推送 `main` 后确认 Website 工作流成功、站点对应页面内容已更新
+
 ## 已知问题与待办
 
 处理时同步更新 `CHANGELOG.md` 与相关文档。
@@ -109,7 +145,9 @@
 
 ## 文档维护约定与交接清单
 
-**同步规则**：改文本 → `CHANGELOG.md`（数字变化时加 `README.md` 与本文件）；改安装方式 → 使用指南 + README 快速开始 + 常见问题；发新版 → CHANGELOG + README 下载入口 + 本文件速览；改标题 / 章节 → 同步该文档目录与交叉链接。
+**同步规则**：改文本 → `CHANGELOG.md`（数字变化时加 `README.md` 与本文件）**+ 官网 `site/`**（见[每次更新必做的同步](#每次更新必做的同步)）；改安装方式 → 使用指南 + README 快速开始 + 常见问题 + 官网下载页；发新版 → CHANGELOG + README 下载入口 + 本文件速览 **+ 官网版本号与下载清单**；改标题 / 章节 → 同步该文档目录与交叉链接。
+
+> **硬规矩**：任何一次内容更新（文本、统计数字、版本号、资源包、公告），**必须同步更新官网并推送**。官网是玩家第一眼看到的入口，和资源包不同步会直接导致下载 404 或展示过期数据。
 
 **写作规范**：中文全角标点、代码块标注语言、不写占位符与本地路径；跨文档用相对路径；**文档内目录跳转必须用完整 GitHub URL**（手机 App 不认页内锚点），改标题时同步目录链接。
 
@@ -118,9 +156,10 @@
 - [ ] 已读全部文档并确认拥有仓库写权限、了解 tag + Release 流程
 - [ ] 已核对两份文本的编码 / 行数 / `§` / `PLAYERNAME`
 - [ ] 已在至少一个 Java 版客户端用资源包方式实测生效
+- [ ] 已确认官网站点可访问，且 `site/` 的版本号、下载清单、统计数字与当前 Release 一致
 - [ ] 已确认 `splashes.txt` 基线版本并记录到本文件
 - [ ] 已决定是否保留 2 条重复标语并同步统计数字
 - [ ] 已确认 Token 未出现在仓库历史与文档中（如泄露已撤销）
 - [ ] 已认领「已知问题与待办」中的下一步
 
-**变更记录**：2026-11-28 创建；v1.1.0 补构建脚本、资源包与发布抽查步骤、修正 pack_format；2026-11-28 全文精简；v1.1.1 更新当前发布与仓库结构（README 三语、`tools/`），清理重复标语与行尾 Tab 待办，接入 CI 校验。
+**变更记录**：2026-11-28 创建；v1.1.0 补构建脚本、资源包与发布抽查步骤、修正 pack_format；2026-11-28 全文精简；v1.1.1 更新当前发布与仓库结构（README 三语、`tools/`），清理重复标语与行尾 Tab 待办，接入 CI 校验；2026-12-13 新增官网（`site/` + GitHub Pages），补充「每次更新必须同步官网」的硬规矩与同步清单。
