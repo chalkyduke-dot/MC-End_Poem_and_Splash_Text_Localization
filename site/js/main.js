@@ -211,14 +211,36 @@ function mcRender(text) {
 
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15, rootMargin: '0px 0px -8%' });
+  }), { threshold: .01, rootMargin: '0px 0px -5%' });
   const observeLines = () => $$('.poem-line', box)
     .forEach(l => { if (!l.classList.contains('in')) io.observe(l); });
+
+  // 兜底：IntersectionObserver 在部分移动端浏览器/快速滚动时会漏判，
+  // 导致诗行永久停在 opacity:0。滚动时用几何位置再补一次判定。
+  const revealInView = () => {
+    const vh = innerHeight;
+    $$('.poem-line:not(.in)', box).forEach(l => {
+      const r = l.getBoundingClientRect();
+      if (r.top < vh * 0.95 && r.bottom > -vh * 0.2) {
+        l.classList.add('in'); io.unobserve(l);
+      }
+    });
+  };
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { revealInView(); ticking = false; });
+  }, { passive: true });
+  addEventListener('resize', revealInView);
 
   const build = () => {
     const name = nameInput ? nameInput.value.trim() : '';
     box.innerHTML = lines.map(([sp, text]) => renderLine(sp, text, name)).join('');
     observeLines();
+    // 首屏内的行立即显示，避免等待 observer 回调
+    revealInView();
+    setTimeout(revealInView, 120);
   };
   nameInput?.addEventListener('input', () => {
     localStorage.setItem('mc-name', nameInput.value);
@@ -305,12 +327,31 @@ function mcRender(text) {
 
 /* ---------- 入场动画 ---------- */
 (() => {
+  const els = $$('.section-title, .section-sub, .dl-card, .dl-step, .compat-table, .dl-steps-title, .dl-more, .join-channels, .poem-controls, .guide-card, .feature-item, .page-head-inner');
+  if (!els.length) return;
   const io = new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-  }), { threshold: .1 });
-  // 给 section 标题、卡片与引导卡加 reveal
-  $$('.section-title, .section-sub, .dl-card, .dl-step, .compat-table, .dl-steps-title, .dl-more, .join-channels, .poem-controls, .guide-card, .feature-item, .page-head-inner')
-    .forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }), { threshold: .01 });
+  els.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+
+  // 兜底：滚动/缩放时按几何位置补判，避免快速滚动漏判导致永久隐形
+  const sweep = () => {
+    const vh = innerHeight;
+    $$('.reveal:not(.in)').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) { el.classList.add('in'); io.unobserve(el); }
+    });
+  };
+  let tick = false;
+  const onScroll = () => {
+    if (tick) return;
+    tick = true;
+    requestAnimationFrame(() => { sweep(); tick = false; });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', sweep);
+  sweep();
+  setTimeout(sweep, 150);
 })();
 
 /* ---------- 下载清单 ---------- */
