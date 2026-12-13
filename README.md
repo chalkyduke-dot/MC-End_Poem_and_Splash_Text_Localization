@@ -56,9 +56,9 @@
 
 ## 官网
 
-**<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>**
+**主站**：<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> ｜ **国内镜像**：<https://epsl.pages.dev/>
 
-末地虚空主题的项目官网（GitHub Pages 免费托管），包含终末之诗全文、566 条闪烁标语完整列表与搜索、按版本筛选的资源包下载。
+末地虚空主题的项目官网（GitHub Pages 主站 + Cloudflare Pages 国内镜像，内容同源），包含终末之诗全文、566 条闪烁标语完整列表与搜索、按版本筛选的资源包下载。国内访问慢时用镜像站，页面右上角可一键切换。
 
 > **维护者注意**：官网源码在 `site/`，**任何一次内容更新都必须同步改官网并推送**——版本号、资源包清单、文本统计数字不同步会导致官网下载 404 或展示过期数据。完整清单见[交接文档 · 每次更新必做的同步](docs/HANDOFF.md#每次更新必做的同步)。
 

@@ -24,6 +24,7 @@
 - **项目官网**：<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>（GitHub Pages 免费托管，源码在 `site/`）。末地虚空主题，分四页：首页引导、终末之诗全文（双色说话人 + 故障乱码效果，可填玩家名）、566 条标语全列表（含搜索）、下载安装（23 个资源包按版本直达 + 兼容性）。
 - `.github/workflows/website.yml`：推送 `site/` 自动构建发布到 GitHub Pages。
 - `scripts/build_pages.py`：官网子页面生成脚本（页头页脚共用模板）。
+- **国内镜像站**：<https://epsl.pages.dev/>（Cloudflare Pages）。与主站同源，国内访问更快；同一工作流在 push 时自动同步部署，导航栏可一键在主站与镜像之间切换并保持当前页面。
 
 ### 变更
 

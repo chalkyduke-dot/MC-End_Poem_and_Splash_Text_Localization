@@ -25,7 +25,7 @@
 | 项目 | 终末之诗及闪烁标语汉化（Minecraft **Java 版**，`end.txt` + `splashes.txt` 的简体中文版） |
 | 仓库 | <https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization>，分支 `main`，许可证 **AGPL-3.0**（以 `LICENSE` 为准） |
 | 当前发布 | tag `v1.1.1` / Release「汉化 v1.1.1」：23 个全版本资源包 zip（1.13 – 26.3）+ `end.txt`、`splashes.txt` |
-| 官网 | <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>（GitHub Pages，源码在 `site/`，详见[官网](#官网github-pages)） |
+| 官网 | 主站 <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> ｜ 国内镜像 <https://epsl.pages.dev/>（源码在 `site/`，详见[官网](#官网github-pages)） |
 | 维护者 | ChalkyDuke（原作者 & 核心开发：翻译）、zzy89216-gif（核心开发：文档、构建与发布） |
 | 反馈渠道 | Issues、QQ 群 1067323965、QQ 366417957、chalkyduke@outlook.com |
 | 工具 | `git`、支持 UTF-8 无 BOM / LF 的编辑器、`python3`（构建脚本与校验只用标准库）、Java 客户端（实测） |
@@ -79,9 +79,12 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 地址 | <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> |
+| 主站 | <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>（GitHub Pages，主入口） |
+| 国内镜像 | <https://epsl.pages.dev/>（Cloudflare Pages，国内访问更快，内容与主站同源） |
 | 源码 | `site/`（纯静态：`index.html`、`poem.html`、`splashes.html`、`download.html` + `css/` + `js/` + `assets/`） |
-| 部署 | `.github/workflows/website.yml`，push 到 `main` 且改动命中 `site/**` 或该 workflow 时，自动发布到 GitHub Pages |
+| 部署 | `.github/workflows/website.yml`，push 到 `main` 且改动命中 `site/**`、`scripts/build_pages.py` 或该 workflow 时，**两条站点同时自动发布**（Pages 主站 + Cloudflare 镜像） |
+| 镜像凭据 | 仓库 Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`；项目名可用仓库变量 `CF_PAGES_PROJECT` 覆盖，默认 `epsl`。未配置时镜像任务自动跳过，主站照常发布 |
+| 镜像工作流 | Cloudflare 会把 `/poem.html` 重定向到干净路径 `/poem`；站内链接按当前域名自动改写（主站↔镜像互跳，保持同一页面） |
 | 页面结构 | 首页（Hero + 分页引导 + 标语预览 + 诗节选 + 特性）/ 终末之诗全文 / 闪烁标语全列表（含搜索）/ 下载安装（含兼容性、参与渠道） |
 | 生成脚本 | `scripts/build_pages.py`：把三个子页面（诗 / 标语 / 下载）从母版生成，页头页脚共用一套模板。**改子页面结构要改脚本再跑，不要手改生成出的 HTML** |
 
@@ -105,7 +108,8 @@
 - [ ] 下载清单：`scripts/build_packs.py` 的 `PACK_FORMATS` 新增区间后，同步 `main.js` 的 `packs` 数组与 `download.html` 的数量文案
 - [ ] 公告：`#notice` 的内容（游戏新版本、暂不更新说明等）随公告变化
 - [ ] 兼容性表：`download.html` 的版本区间随支持范围更新
-- [ ] 推送 `main` 后确认 Website 工作流成功、站点对应页面内容已更新
+- [ ] 推送 `main` 后确认 Website 工作流的 `build` / `deploy` / `mirror` 三个任务都成功
+- [ ] 两个站点都核对到更新：主站（GitHub Pages）与镜像（<https://epsl.pages.dev/>），内容必须一致
 
 ## 已知问题与待办
 

@@ -51,9 +51,9 @@ A short excerpt:
 
 ## Website
 
-**<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>**
+**Main site**: <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> | **China mirror**: <https://epsl.pages.dev/>
 
-An End-void themed project site (hosted for free on GitHub Pages) with the full End Poem, all 566 splash texts with search, and resource packs filtered by game version.
+An End-void themed project site (GitHub Pages, with a Cloudflare Pages mirror for faster access in mainland China; both serve the same content) featuring the full End Poem, all 566 splash texts with search, and resource packs filtered by game version. Use the switch in the top-right corner to move between them.
 
 > **Note for maintainers:** The site source lives in `site/`, and **every content update must also be reflected there and pushed** — a version number, pack list, or text statistic that is not synchronized will cause broken download links or stale data on the site. See [handoff notes · Required sync with the website](docs/HANDOFF.md#每次更新必做的同步) for the full checklist.
 
