@@ -112,6 +112,26 @@ function mcRender(text) {
   $$('#nav-links a[data-nav]').forEach(a => {
     if (a.dataset.nav === page) { a.classList.add('active'); a.setAttribute('aria-current', 'page'); }
   });
+
+  // 主站 / 镜像站切换：按当前域名显示另一侧的入口，并停在同一个页面
+  const MIRROR_HOST = 'epsl.pages.dev';
+  const MAIN_PATH = '/MC-End_Poem_and_Splash_Text_Localization';
+  const mirrorLink = $('#nav-mirror');
+  if (mirrorLink) {
+    const onMirror = location.hostname === MIRROR_HOST;
+    // 镜像站是干净路径（/poem），主站是 /poem.html
+    const slug = page === 'home' ? '' : page;
+    if (onMirror) {
+      mirrorLink.href = `https://chalkyduke-dot.github.io${MAIN_PATH}/${slug ? slug + '.html' : ''}`;
+      mirrorLink.textContent = '主站';
+      mirrorLink.title = '当前为国内镜像站，切换到 GitHub Pages 主站';
+    } else {
+      mirrorLink.href = `https://${MIRROR_HOST}/${slug}`;
+      mirrorLink.textContent = '镜像';
+      mirrorLink.title = '主站访问慢？切换到国内镜像站 epsl.pages.dev';
+    }
+  }
+
   const burger = $('#nav-burger'), links = $('#nav-links');
   burger?.addEventListener('click', () => {
     burger.classList.toggle('open'); links.classList.toggle('open');

@@ -11,6 +11,7 @@ SITE = ROOT / "site"
 REPO = "https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization"
 RAW = "https://raw.githubusercontent.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/main/texts"
 PAGES_BASE = "https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization"
+MIRROR = "https://epsl.pages.dev/"
 
 NAV_ITEMS = [
     ("index.html", "home", "首页"),
@@ -88,6 +89,7 @@ def nav_and_notice() -> str:
   </a>
   <nav class="nav-links" id="nav-links">
 {links}
+    <a class="nav-mirror" id="nav-mirror" href="{MIRROR}" title="切换到国内镜像站"></a>
     <a class="nav-gh" href="{REPO}" target="_blank" rel="noopener">
       {GH_ICON}
       GitHub

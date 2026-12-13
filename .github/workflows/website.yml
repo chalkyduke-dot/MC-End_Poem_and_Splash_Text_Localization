@@ -1,12 +1,15 @@
 name: Website
 
-# 项目官网（site/ 静态站）构建并发布到 GitHub Pages（免费）。
-# 纯静态站点，无构建步骤，直接推送 site/ 目录。
+# 项目官网发布：同一份 site/ 源码同时发布到两处
+#   1. GitHub Pages（主站）https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/
+#   2. Cloudflare Pages（国内镜像）https://epsl.pages.dev/ —— 配置了 CLOUDFLARE_API_TOKEN 才执行
+# 纯静态站点，无构建步骤，直接发布 site/ 目录。
 on:
   push:
     branches: [ "main" ]
     paths:
       - "site/**"
+      - "scripts/build_pages.py"
       - ".github/workflows/website.yml"
   workflow_dispatch:
 
@@ -38,3 +41,39 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 国内镜像：Cloudflare Pages（epsl.pages.dev）
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'epsl' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check mirror secrets
+        id: cfg
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::未配置 CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID，跳过镜像站部署"
+          fi
+
+      - name: Setup Node
+        if: steps.cfg.outputs.enabled == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Deploy mirror to Cloudflare Pages
+        if: steps.cfg.outputs.enabled == 'true'
+        working-directory: site
+        run: |
+          npx wrangler@3 pages project create "$CF_PROJECT" --production-branch=main || true
+          npx wrangler@3 pages deploy . \
+            --project-name="$CF_PROJECT" \
+            --branch=main \
+            --commit-dirty=true

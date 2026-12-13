@@ -106,6 +106,11 @@ body.scrolled .notice{opacity:0;visibility:hidden;transition:opacity .3s,visibil
 .nav-links a.active{color:#fff}
 .nav-links a.active:not(.nav-gh)::after{right:0}
 .nav-links a.active:not(.nav-gh){font-weight:700}
+/* 主站 / 镜像站切换（文案与链接由 JS 按域名决定） */
+.nav-mirror{display:inline-flex;align-items:center;font-size:13px;font-weight:700;
+  color:var(--end-blue)!important;border:1px dashed rgba(125,211,252,.45);
+  border-radius:8px;padding:4px 10px;transition:.2s;white-space:nowrap}
+.nav-mirror:hover{border-color:var(--end-blue);background:rgba(125,211,252,.12);color:#bae6fd!important}
 .nav-gh{display:inline-flex;align-items:center;gap:6px;color:var(--txt)!important;
   border:1px solid var(--line-2);border-radius:8px;padding:5px 11px}
 .nav-gh svg{width:16px;height:16px}
