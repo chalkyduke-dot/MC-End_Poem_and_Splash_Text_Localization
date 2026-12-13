@@ -16,6 +16,7 @@
 ## Contents
 
 - [Project Overview][toc-intro]
+- [Website][toc-site]
 - [Documentation][toc-docs]
 - [Quick Start][toc-quickstart]
 - [Compatibility][toc-compat]
@@ -47,6 +48,14 @@ A short excerpt:
 - No Forge or Fabric required. It does not interfere with shaders, performance mods, or other resource packs.
 - The `PLAYERNAME` placeholder in the text is automatically replaced with your in-game player name.
 - **First time using it?** Follow the [Quick Start][toc-quickstart]. For more details, see the [user guide](docs/使用指南.md); for troubleshooting, see the [FAQ](docs/常见问题.md).
+
+## Website
+
+**<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>**
+
+An End-void themed project site (hosted for free on GitHub Pages) with the full End Poem, all 566 splash texts with search, and resource packs filtered by game version.
+
+> **Note for maintainers:** The site source lives in `site/`, and **every content update must also be reflected there and pushed** — a version number, pack list, or text statistic that is not synchronized will cause broken download links or stale data on the site. See [handoff notes · Required sync with the website](docs/HANDOFF.md#每次更新必做的同步) for the full checklist.
 
 ## Documentation
 
@@ -121,8 +130,11 @@ To view the localized End Poem, enter the End and defeat the Ender Dragon. For c
 ├── texts/
 │   └── end.txt / splashes.txt   The two localized text files
 │                                (used in-game under assets/minecraft/texts/)
+├── site/                        Project website (static GitHub Pages site
+│                                with the poem and all splash texts)
 ├── .github/                     Issue forms and PR templates
 ├── scripts/build_packs.py       Resource-pack build script (for releases)
+├── scripts/build_pages.py       Sub-page generator for the website
 └── docs/                        User guide / FAQ / translation guidelines /
                                  contribution guide / changelog / handoff notes
 ```
@@ -159,6 +171,7 @@ This is an unofficial community localization project and is not affiliated with 
 Documentation prepared with assistance from DeepSeek Harness.
 
 [toc-intro]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.en.md#project-overview
+[toc-site]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.en.md#website
 [toc-docs]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.en.md#documentation
 [toc-quickstart]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.en.md#quick-start
 [toc-compat]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.en.md#compatibility

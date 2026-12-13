@@ -16,6 +16,7 @@
 ## 目次
 
 - [プロジェクト概要][toc-intro]
+- [公式サイト][toc-site]
 - [ドキュメント一覧][toc-docs]
 - [クイックスタート][toc-quickstart]
 - [互換性][toc-compat]
@@ -47,6 +48,14 @@
 - Forge / Fabricに依存せず、シェーダー、最適化MOD、その他のリソースパックにも影響しません。
 - テキスト内の `PLAYERNAME` は、ゲームによって自動的にプレイヤー名へ置き換えられます。
 - **初めて利用する方へ**：[クイックスタート][toc-quickstart]に従ってください。詳しくは[使用ガイド](docs/使用指南.md)を、問題が発生した場合は[よくある質問](docs/常见问题.md)を確認してください。
+
+## 公式サイト
+
+**<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>**
+
+エンドの虚無をテーマにしたプロジェクト公式サイト（GitHub Pagesで無料ホスティング）。終末の詩の全文、566件のスプラッシュテキストの一覧と検索、ゲームバージョン別のリソースパックダウンロードを掲載しています。
+
+> **メンテナー向け**：サイトのソースは `site/` にあり、**内容を更新する際は必ずサイトも同期してプッシュしてください**。バージョン番号・リソースパック一覧・テキストの統計値が同期されていないと、ダウンロードリンクが404になったり、古い情報が表示されたりします。詳細なチェックリストは[引き継ぎドキュメント · 更新時に必ず行う同期](docs/HANDOFF.md#每次更新必做的同步)を参照してください。
 
 ## ドキュメント一覧
 
@@ -113,8 +122,10 @@
 ├── LICENSE                        AGPL-3.0
 ├── texts/
 │   └── end.txt / splashes.txt 2つの翻訳済みテキスト（ゲーム内の assets/minecraft/texts/）
+├── site/                          プロジェクト公式サイト（GitHub Pagesの静的サイト。詩と全スプラッシュテキストを収録）
 ├── .github/                       IssueフォームとPRテンプレート
 ├── scripts/build_packs.py         リソースパック構築スクリプト（リリース用）
+├── scripts/build_pages.py         公式サイトのサブページ生成スクリプト
 └── docs/                          使用ガイド / よくある質問 / 翻訳ガイドライン / コントリビューションガイド / 更新履歴 / 引き継ぎドキュメント
 ```
 
@@ -150,6 +161,7 @@
 本ドキュメントの作成にはDeepSeek Harnessの支援を受けています。
 
 [toc-intro]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#プロジェクト概要
+[toc-site]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.ja.md#公式サイト
 [toc-docs]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#ドキュメント一覧
 [toc-quickstart]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#クイックスタート
 [toc-compat]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#互換性

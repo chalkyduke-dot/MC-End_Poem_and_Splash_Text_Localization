@@ -21,6 +21,7 @@
 ## 目录
 
 - [项目简介][toc-intro]
+- [官网][toc-site]
 - [文档索引][toc-docs]
 - [快速开始][toc-quickstart]
 - [兼容性][toc-compat]
@@ -52,6 +53,14 @@
 - 不依赖 Forge / Fabric，不影响光影、优化模组或其他资源包；
 - 文本里的 `PLAYERNAME` 由游戏自动替换为你的玩家名；
 - **第一次使用？** 照[快速开始][toc-quickstart]操作即可，细节看[使用指南](docs/使用指南.md)，遇到问题查[常见问题](docs/常见问题.md)。
+
+## 官网
+
+**<https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/>**
+
+末地虚空主题的项目官网（GitHub Pages 免费托管），包含终末之诗全文、566 条闪烁标语完整列表与搜索、按版本筛选的资源包下载。
+
+> **维护者注意**：官网源码在 `site/`，**任何一次内容更新都必须同步改官网并推送**——版本号、资源包清单、文本统计数字不同步会导致官网下载 404 或展示过期数据。完整清单见[交接文档 · 每次更新必做的同步](docs/HANDOFF.md#每次更新必做的同步)。
 
 ## 文档索引
 
@@ -118,8 +127,10 @@
 ├── LICENSE                        AGPL-3.0
 ├── texts/
 │   └── end.txt / splashes.txt 两个汉化文本（游戏内 assets/minecraft/texts/）
+├── site/                          项目官网（GitHub Pages 静态站，含诗句与全部标语）
 ├── .github/                       Issue 表单与 PR 模板
 ├── scripts/build_packs.py         资源包构建脚本（发布用）
+├── scripts/build_pages.py         官网子页面生成脚本
 └── docs/                          使用指南 / 常见问题 / 翻译规范 / 贡献指南 / 更新日志 / 交接文档
 ```
 
@@ -130,6 +141,8 @@
 - 提交 [Issue](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/issues/new/choose)（附游戏版本与截图）；
 - 直接提 PR（先读[翻译规范](docs/翻译规范.md)与[贡献指南](docs/贡献指南.md)）；
 - QQ 群 **1067323965** / QQ **366417957** / **chalkyduke@outlook.com**。
+
+> 改动了 `texts/` 里的文本？记得同步官网 `site/`（详见[官网](#官网)）：官网内嵌了诗句与全部标语，不同步会出现旧内容。
 
 ## 维护者与致谢
 
@@ -155,6 +168,7 @@
 文档由 DeepSeek Harness 协助整理。
 
 [toc-intro]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#项目简介
+[toc-site]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#官网
 [toc-docs]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#文档索引
 [toc-quickstart]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#快速开始
 [toc-compat]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#兼容性
