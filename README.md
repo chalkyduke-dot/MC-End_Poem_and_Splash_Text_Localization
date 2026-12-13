@@ -142,7 +142,7 @@
 - 直接提 PR（先读[翻译规范](docs/翻译规范.md)与[贡献指南](docs/贡献指南.md)）；
 - QQ 群 **1067323965** / QQ **366417957** / **chalkyduke@outlook.com**。
 
-> 改动了 `texts/` 里的文本？记得同步官网 `site/`（详见[官网](#官网)）：官网内嵌了诗句与全部标语，不同步会出现旧内容。
+> 改动了 `texts/` 里的文本？记得同步官网 `site/`（详见[官网](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#官网)）：官网内嵌了诗句与全部标语，不同步会出现旧内容。
 
 ## 维护者与致谢
 

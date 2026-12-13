@@ -25,7 +25,7 @@
 | 项目 | 终末之诗及闪烁标语汉化（Minecraft **Java 版**，`end.txt` + `splashes.txt` 的简体中文版） |
 | 仓库 | <https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization>，分支 `main`，许可证 **AGPL-3.0**（以 `LICENSE` 为准） |
 | 当前发布 | tag `v1.1.1` / Release「汉化 v1.1.1」：23 个全版本资源包 zip（1.13 – 26.3）+ `end.txt`、`splashes.txt` |
-| 官网 | 主站 <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> ｜ 国内镜像 <https://epsl.pages.dev/>（源码在 `site/`，详见[官网](#官网github-pages)） |
+| 官网 | 主站 <https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/> ｜ 国内镜像 <https://epsl.pages.dev/>（源码在 `site/`，详见[官网](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#官网github-pages)） |
 | 维护者 | ChalkyDuke（原作者 & 核心开发：翻译）、zzy89216-gif（核心开发：文档、构建与发布） |
 | 反馈渠道 | Issues、QQ 群 1067323965、QQ 366417957、chalkyduke@outlook.com |
 | 工具 | `git`、支持 UTF-8 无 BOM / LF 的编辑器、`python3`（构建脚本与校验只用标准库）、Java 客户端（实测） |
@@ -73,7 +73,7 @@
 
 **发布物约定**：每个 `pack_format` 区间一个 `end-splash-cn-<版本区间>.zip`（含 `pack.mcmeta` 与两个文本，当前 23 个）+ `end.txt` + `splashes.txt`，文本必须与 `main` 一致。
 
-> **每次发布必须同步官网**：Release 的版本号、资源包数量、文本统计数字（诗行数 / 标语条数）一变，`site/` 里对应的地方必须一起改并推送，否则官网展示的仍是旧数据（下载链接会 404）。清单见[官网 · 每次更新必做的同步](#每次更新必做的同步)。
+> **每次发布必须同步官网**：Release 的版本号、资源包数量、文本统计数字（诗行数 / 标语条数）一变，`site/` 里对应的地方必须一起改并推送，否则官网展示的仍是旧数据（下载链接会 404）。清单见[官网 · 每次更新必做的同步](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#每次更新必做的同步)。
 
 ## 官网（GitHub Pages）
 
@@ -152,7 +152,7 @@
 
 ## 文档维护约定与交接清单
 
-**同步规则**：改文本 → `CHANGELOG.md`（数字变化时加 `README.md` 与本文件）**+ 官网 `site/`**（见[每次更新必做的同步](#每次更新必做的同步)）；改安装方式 → 使用指南 + README 快速开始 + 常见问题 + 官网下载页；发新版 → CHANGELOG + README 下载入口 + 本文件速览 **+ 官网版本号与下载清单**；改标题 / 章节 → 同步该文档目录与交叉链接。
+**同步规则**：改文本 → `CHANGELOG.md`（数字变化时加 `README.md` 与本文件）**+ 官网 `site/`**（见[每次更新必做的同步](https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/docs/HANDOFF.md#每次更新必做的同步)）；改安装方式 → 使用指南 + README 快速开始 + 常见问题 + 官网下载页；发新版 → CHANGELOG + README 下载入口 + 本文件速览 **+ 官网版本号与下载清单**；改标题 / 章节 → 同步该文档目录与交叉链接。
 
 > **硬规矩**：任何一次内容更新（文本、统计数字、版本号、资源包、公告），**必须同步更新官网并推送**。官网是玩家第一眼看到的入口，和资源包不同步会直接导致下载 404 或展示过期数据。
 
