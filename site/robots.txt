@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chalkyduke-dot.github.io/MC-End_Poem_and_Splash_Text_Localization/sitemap.xml
