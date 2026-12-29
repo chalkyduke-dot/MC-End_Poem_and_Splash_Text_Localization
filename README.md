@@ -177,3 +177,20 @@
 [toc-maintainers]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#维护者与致谢
 [toc-license]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#许可证
 [toc-disclaimer]: https://github.com/chalkyduke-dot/MC_End_Poem_and_Splash_Text_Localization/blob/main/README.md#免责声明
+
+
+## Contributors
+
+<a href="https://github.com/chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization" alt="Contributors" />
+</a>
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=chalkyduke-dot%2FMC-End_Poem_and_Splash_Text_Localization&type=timeline&logscale=&releases=&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization&type=timeline&theme=dark&logscale&legend=bottom-right" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization&type=timeline&logscale&legend=bottom-right" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=chalkyduke-dot/MC-End_Poem_and_Splash_Text_Localization&type=timeline&logscale&legend=bottom-right" />
+ </picture>
+</a>
